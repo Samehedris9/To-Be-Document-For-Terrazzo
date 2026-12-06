@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 
 <head>
@@ -21,7 +21,10 @@
             flowchart: {
                 useMaxWidth: true,
                 htmlLabels: true,
-                curve: 'basis'
+                curve: 'basis',
+                nodeSpacing: 26,
+                rankSpacing: 28,
+                padding: 10
             },
             themeVariables: {
                 fontFamily: 'Alexandria, Cairo, sans-serif',
@@ -91,14 +94,6 @@
             direction: rtl;
             overflow-x: auto;
             min-height: 120px;
-        }
-
-        @media print {
-            .mermaid-card {
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-                box-shadow: none !important;
-            }
         }
 
         /* Top Interactive Toolbar */
@@ -1107,7 +1102,7 @@
                 min-height: 295mm !important;
                 max-height: 295mm !important;
                 margin: 0 !important;
-                padding: 12mm 15mm 12mm 15mm !important;
+                padding: 8mm 11mm 8mm 11mm !important;
                 box-sizing: border-box !important;
                 box-shadow: none !important;
                 border: none !important;
@@ -1118,7 +1113,7 @@
                 break-after: auto !important;
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
-                overflow: hidden !important;
+                overflow: visible !important;
                 display: flex !important;
                 flex-direction: column !important;
                 justify-content: space-between !important;
@@ -1126,20 +1121,20 @@
                 background: #ffffff !important;
             }
 
-            /* Page break BEFORE every page except the very first one */
+            /* Page break BEFORE every physical page except the first */
             .a4-page+.a4-page {
                 page-break-before: always !important;
                 break-before: page !important;
             }
 
             .cover-page {
-                padding: 18mm 20mm !important;
+                padding: 16mm 18mm !important;
             }
 
             .page-header {
                 flex-shrink: 0 !important;
-                margin-bottom: 0.35rem !important;
-                padding-bottom: 0.45rem !important;
+                margin-bottom: 0.4rem !important;
+                padding-bottom: 0.35rem !important;
                 border-bottom: 2px solid var(--primary) !important;
             }
 
@@ -1148,17 +1143,97 @@
                 margin-top: auto !important;
                 padding-top: 0.35rem !important;
                 border-top: 1.5px solid var(--border-color) !important;
+                font-size: 0.74rem !important;
             }
 
             .page-content {
-                flex: 1 1 0 !important;
+                display: block !important;
+                flex: none !important;
                 min-height: 0 !important;
-                overflow: hidden !important;
-                display: flex !important;
-                flex-direction: column !important;
+                height: auto !important;
+                overflow: visible !important;
+                width: 100% !important;
             }
 
-            /* Flowcharts, Diagrams, Tables and Visual Proportions */
+            h2.section-title {
+                font-size: 1.1rem !important;
+                margin-bottom: 0.5rem !important;
+            }
+
+            h3.subsection-title {
+                font-size: 0.96rem !important;
+                margin: 0.5rem 0 0.3rem 0 !important;
+            }
+
+            p,
+            li {
+                line-height: 1.48 !important;
+            }
+
+            .callout-box {
+                padding: 0.5rem 0.8rem !important;
+                margin-bottom: 0.5rem !important;
+                box-shadow: none !important;
+            }
+
+            .data-table-wrapper {
+                max-width: 100% !important;
+                margin: 0.4rem 0 0.6rem 0 !important;
+                overflow: visible !important;
+                box-shadow: none !important;
+            }
+
+            .data-table {
+                width: 100% !important;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 0.26rem 0.45rem !important;
+                line-height: 1.35 !important;
+            }
+
+            .data-table tr {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .sop-card {
+                padding: 0.6rem 0.9rem !important;
+                margin-bottom: 0.5rem !important;
+                box-shadow: none !important;
+            }
+
+            .sop-card-header {
+                margin-bottom: 0.35rem !important;
+                padding-bottom: 0.3rem !important;
+            }
+
+            .sop-title {
+                font-size: 0.9rem !important;
+            }
+
+            .sop-meta-pills {
+                font-size: 0.72rem !important;
+            }
+
+            .sop-body li {
+                font-size: 0.8rem !important;
+                line-height: 1.42 !important;
+                margin-bottom: 0.2rem !important;
+            }
+
+            .shift-grid {
+                gap: 0.5rem !important;
+                margin: 0.45rem 0 0.55rem 0 !important;
+            }
+
+            .shift-card {
+                padding: 0.5rem 0.55rem !important;
+                gap: 0.3rem !important;
+                box-shadow: none !important;
+            }
+
             .flowchart-img {
                 max-width: 100% !important;
                 max-height: 100% !important;
@@ -1169,25 +1244,31 @@
             .process-flowchart-box,
             .mermaid-card {
                 max-width: 100% !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
+                padding: 0.5rem 0.7rem !important;
+                margin: 0.35rem auto !important;
                 box-shadow: none !important;
             }
 
-            .data-table-wrapper {
+            .mermaid {
+                min-height: 0 !important;
+                overflow: visible !important;
+            }
+
+            .mermaid svg {
                 max-width: 100% !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-                box-shadow: none !important;
+                display: block !important;
+                margin: 0 auto !important;
+                overflow: visible !important;
             }
 
-            .data-table-wrapper,
             .callout-box,
             .cover-details-card,
             .signoff-card,
+            .signoff-grid,
             .sop-card,
             .shift-card,
-            .process-flowchart-box {
+            .process-flowchart-box,
+            .mermaid-card {
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
             }
@@ -3002,57 +3083,57 @@
                         <div><strong style="color:var(--primary); display:block;">المالك (Owner):</strong> أمين المخزن
                             الرئيسي + مسؤول البسكول</div>
                     </div>
+                </div>
 
-                    <!-- Process Flowchart Part 1 (Gate input to decision) -->
+                <!-- Process Flowchart Part 1 (Gate input to decision) -->
+                <div class="mermaid-card">
+                    <div class="flowchart-caption" style="margin-top:0; margin-bottom:0.65rem;">
+                        المرحلة 01 - استلام وفحص وتخزين الخامات (STAGE 01 – Raw Material Receiving &amp; Inspection) –
+                        الجزء
+                        1
+                    </div>
 
+                    <div class="mermaid">
+                        flowchart TD
+                        START(["بداية: وصول شاحنة المورد"])
+                        A["أمر شراء PO معتمد والتحقق من رقمه"]
+                        B["وزن أول: الشاحنة محملة تذكرة وزن"]
+                        C["سحب عينة ممثلة: كسر الرخام 1 كجم لكل شاحنة - الأسمنت من كل تشغيلة"]
+                        D["الفحص المعملي Laboratory Inspection: تحليل منخلي، رطوبة، نقاء الأسمنت"]
+                        E["مقارنة النتائج بالمواصفات ومعايير القبول المعتمدة"]
+                        G1{"هل الخامة مقبولة؟"}
+                        R1["مسار الرفض / المعالجة التصحيحية - يتبع في الجزء 2"]
+                        NEXT["استكمال التفريغ والوزن الثاني وإصدار إذن الإضافة - يتبع في الجزء 2"]
+
+                        START --> A
+                        A --> B
+                        B --> C
+                        C --> D
+                        D --> E
+                        E --> G1
+                        G1 -->|لا| R1
+                        G1 -->|نعم| NEXT
+
+                        classDef terminal fill:#0f172a,stroke:#0f172a,stroke-width:2px,color:#ffffff,font-weight:bold
+                        classDef step fill:#f8fafc,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
+                        classDef io fill:#f1f5f9,stroke:#475569,stroke-width:1.5px,color:#0f172a
+                        classDef gate fill:#fffbeb,stroke:#d97706,stroke-width:2px,color:#92400e,font-weight:bold
+                        classDef reject fill:#fff1f2,stroke:#e11d48,stroke-width:2px,color:#9f1239,font-weight:bold
+                        classDef done fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#065f46,font-weight:bold
+
+                        class START terminal
+                        class A io
+                        class B,C,D,E step
+                        class G1 gate
+                        class R1 reject
+                        class NEXT done
+                    </div>
+
+                    <div class="flowchart-legend">
+                        المصدر: وثيقة الوضع المستهدف To-Be v0.3. [PFC] = Pending Factory Confirmation (قيد تأكيد المصنع)
+                    </div>
+                </div>
             </main>
-
-            <div class="mermaid-card">
-                <div class="flowchart-caption" style="margin-top:0; margin-bottom:0.65rem;">
-                    المرحلة 01 - استلام وفحص وتخزين الخامات (STAGE 01 – Raw Material Receiving &amp; Inspection) – الجزء
-                    1
-                </div>
-
-                <div class="mermaid">
-                    flowchart TD
-                    START(["بداية: وصول شاحنة المورد"])
-                    A["أمر شراء PO معتمد والتحقق من رقمه"]
-                    B["وزن أول: الشاحنة محملة تذكرة وزن"]
-                    C["سحب عينة ممثلة: كسر الرخام 1 كجم لكل شاحنة - الأسمنت من كل تشغيلة"]
-                    D["الفحص المعملي Laboratory Inspection: تحليل منخلي، رطوبة، نقاء الأسمنت"]
-                    E["مقارنة النتائج بالمواصفات ومعايير القبول المعتمدة"]
-                    G1{"هل الخامة مقبولة؟"}
-                    R1["مسار الرفض / المعالجة التصحيحية - يتبع في الجزء 2"]
-                    NEXT["استكمال التفريغ والوزن الثاني وإصدار إذن الإضافة - يتبع في الجزء 2"]
-
-                    START --> A
-                    A --> B
-                    B --> C
-                    C --> D
-                    D --> E
-                    E --> G1
-                    G1 -->|لا| R1
-                    G1 -->|نعم| NEXT
-
-                    classDef terminal fill:#0f172a,stroke:#0f172a,stroke-width:2px,color:#ffffff,font-weight:bold
-                    classDef step fill:#f8fafc,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
-                    classDef io fill:#f1f5f9,stroke:#475569,stroke-width:1.5px,color:#0f172a
-                    classDef gate fill:#fffbeb,stroke:#d97706,stroke-width:2px,color:#92400e,font-weight:bold
-                    classDef reject fill:#fff1f2,stroke:#e11d48,stroke-width:2px,color:#9f1239,font-weight:bold
-                    classDef done fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#065f46,font-weight:bold
-
-                    class START terminal
-                    class A io
-                    class B,C,D,E step
-                    class G1 gate
-                    class R1 reject
-                    class NEXT done
-                </div>
-
-                <div class="flowchart-legend">
-                    المصدر: وثيقة الوضع المستهدف To-Be v0.3. [PFC] = Pending Factory Confirmation (قيد تأكيد المصنع)
-                </div>
-            </div>
 
             <footer class="page-footer">
                 <span>وثيقة الوضع المستهدف</span>
@@ -3128,6 +3209,82 @@
                         class P2_R1,P2_R3,P2_F,P2_G,P2_H,P2_J,P2_K step;</div>
                     <div class="flowchart-legend">
                         المصدر: وثيقة الوضع المستهدف To-Be v0.3. [PFC] = Pending Factory Confirmation (قيد تأكيد المصنع)
+                    </div>
+                </div>
+
+                <!-- سيناريوهات المرحلة 1 -->
+                <div
+                    style="margin-top:0.65rem; background:#ffffff; border:1px solid var(--border-color); border-radius:10px; padding:0.65rem 0.85rem; text-align:right; direction:rtl;">
+                    <div
+                        style="font-size:0.84rem; font-weight:800; color:var(--primary); margin-bottom:0.5rem; border-bottom:1px solid var(--border-light); padding-bottom:0.3rem;">
+                        سيناريوهات التشغيل والقرار — المرحلة 1: استلام وفحص الخامات
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.55rem;">
+                        <div class="callout-box success"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#065f46; margin-bottom:0.25rem;">
+                                السيناريو 1: قبول الشحنة</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> الخامة مطابقة للمواصفات المطلوبة، ونتائج الفحص والجودة مقبولة.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">اعتماد الشحنة من
+                                    QC.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تفريغ الخامة في
+                                    السايلو أو منطقة التخزين المعتمدة.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل بيانات
+                                    الشحنة وLot ID.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">إصدار GRN.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#065f46;">
+                                <strong>النتيجة:</strong> الشحنة مقبولة وجاهزة للاستخدام في الإنتاج.
+                            </p>
+                        </div>
+
+                        <div class="callout-box danger"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#9f1239; margin-bottom:0.25rem;">
+                                السيناريو 2: رفض الشحنة</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> وجود عدم مطابقة في الجودة أو الكمية أو المواصفات.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">إيقاف التفريغ أو
+                                    عزل الشحنة.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل سبب الرفض.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">فتح NCR عند
+                                    الحاجة.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">إعادة الشحنة للمورد أو
+                                    اتخاذ قرار التصرف فيها.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#9f1239;">
+                                <strong>النتيجة:</strong> الشحنة مرفوضة وغير متاحة للإنتاج.
+                            </p>
+                        </div>
+
+                        <div class="callout-box warning"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#92400e; margin-bottom:0.25rem;">
+                                السيناريو 3: قبول مشروط / Hold</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> وجود نتيجة تحتاج إلى إعادة فحص أو تأكيد من المصنع.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">وضع الشحنة على
+                                    Hold.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">منع استخدامها في
+                                    الإنتاج.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">استكمال الفحوصات أو
+                                    الحصول على قرار الجودة.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#92400e;">
+                                <strong>النتيجة:</strong> الشحنة معلقة لحين صدور القرار.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </main>
@@ -3293,8 +3450,10 @@
                         <div><strong style="color:var(--primary); display:block;">المالك (Owner):</strong> مشرف فترة
                             تشغيل الـ 2 كسارة</div>
                     </div>
+                </div>
 
-                    <!-- Process Flowchart Part 1 (Gate input to decision) -->
+                <!-- Process Flowchart Part 1 (Gate input to decision) -->
+                <div class="mermaid-card">
                     <div class="mermaid">flowchart TD
                         START(["بداية: أمر إنتاج تكسير"])
                         A[/"أمر إنتاج التكسير من خطة الإنتاج"/]
@@ -3415,6 +3574,80 @@
                     <div class="flowchart-legend">
                         المصدر: وثيقة الوضع المستهدف To-Be v0.3. [PFC] = Pending Factory Confirmation (قيد تأكيد
                         المصنع)
+                    </div>
+                </div>
+
+                <!-- سيناريوهات المرحلة 2 -->
+                <div
+                    style="margin-top:0.65rem; background:#ffffff; border:1px solid var(--border-color); border-radius:10px; padding:0.65rem 0.85rem; text-align:right; direction:rtl;">
+                    <div
+                        style="font-size:0.84rem; font-weight:800; color:var(--primary); margin-bottom:0.5rem; border-bottom:1px solid var(--border-light); padding-bottom:0.3rem;">
+                        سيناريوهات التشغيل والقرار — المرحلة 2: تكسير وفرز كسر الرخام
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.55rem;">
+                        <div class="callout-box success"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#065f46; margin-bottom:0.25rem;">
+                                السيناريو 1: قبول الناتج</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> أحجام وتدرجات كسر الرخام مطابقة للمواصفات.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">اعتماد الناتج.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل الكمية.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تخزينه حسب
+                                    المقاس/التدرج.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">إتاحته لمرحلة الخلط.
+                                </li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#065f46;">
+                                <strong>النتيجة:</strong> المادة مقبولة للمرحلة التالية.
+                            </p>
+                        </div>
+
+                        <div class="callout-box danger"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#9f1239; margin-bottom:0.25rem;">
+                                السيناريو 2: رفض الناتج</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> المقاس أو التدرج الحبيبي خارج الحدود المطلوبة.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">عزل الكمية غير
+                                    المطابقة.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل سبب الرفض.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">إعادة التكسير أو الفرز
+                                    إذا كان ذلك ممكنًا.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#9f1239;">
+                                <strong>النتيجة:</strong> الناتج مرفوض أو يحتاج إعادة معالجة.
+                            </p>
+                        </div>
+
+                        <div class="callout-box warning"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#92400e; margin-bottom:0.25rem;">
+                                السيناريو 3: إعادة معالجة</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> المادة قابلة للتصحيح من خلال إعادة التكسير أو الفرز.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">إعادة تشغيل
+                                    المادة.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">إعادة الفحص.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">اعتمادها إذا أصبحت
+                                    مطابقة.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#92400e;">
+                                <strong>النتيجة:</strong> إعادة إدخال المادة في المسار بعد نجاح الفحص.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </main>
@@ -3590,61 +3823,61 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Process Flowchart Part 1 (Gate input to decision) -->
+                <div class="mermaid-card">
+                    <div class="flowchart-caption" style="margin-top:0; margin-bottom:0.65rem;">
+                        المرحلة 03 – الخلط الآلي وتجهيز الخلطة (STAGE 03 – Automatic Mixing) – الجزء 1
+                    </div>
+
+                    <div class="mermaid">
+                        flowchart TD
+                        START(["بداية: أمر إنتاج بلوك مجدول"])
+                        A["أمر الإنتاج + وصفة Design Mix أو BOM معتمدة"]
+                        B["قائمة الجاهزية: القالب والفاكيوم والمواد"]
+                        G1{"هل قائمة الجاهزية مكتملة؟"}
+                        R1["استكمال الجاهزية قبل بدء الخلط"]
+                        C["تحديد المواد والكميات المطلوبة حسب الوصفة"]
+                        D["وزن المكونات بالميزان الرقمي ونسبة الماء W/C"]
+                        G2{"هل الأوزان مطابقة للوصفة؟ التسامح 0.5% PFC"}
+                        R2["إعادة فحص الوزن وتصحيحه"]
+                        E["خلط جاف أولا - المدة PFC"]
+                        NEXT["استكمال حقن المواد والخلط والفحص والصب - يتبع في الجزء 2"]
+
+                        START --> A
+                        A --> B
+                        B --> G1
+                        G1 -->|لا| R1
+                        R1 -->|إعادة| B
+                        G1 -->|نعم| C
+                        C --> D
+                        D --> G2
+                        G2 -->|لا| R2
+                        R2 -->|إعادة الوزن| D
+                        G2 -->|نعم| E
+                        E --> NEXT
+
+                        classDef terminal fill:#0f172a,stroke:#0f172a,stroke-width:2px,color:#ffffff,font-weight:bold
+                        classDef step fill:#f8fafc,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
+                        classDef io fill:#f1f5f9,stroke:#475569,stroke-width:1.5px,color:#0f172a
+                        classDef gate fill:#fffbeb,stroke:#d97706,stroke-width:2px,color:#92400e,font-weight:bold
+                        classDef reject fill:#fff1f2,stroke:#e11d48,stroke-width:2px,color:#9f1239,font-weight:bold
+                        classDef done fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#065f46,font-weight:bold
+
+                        class START terminal
+                        class A io
+                        class B,C,D,E step
+                        class G1,G2 gate
+                        class R1,R2 reject
+                        class NEXT done
+                    </div>
+
+                    <div class="flowchart-legend">
+                        المصدر: وثيقة الوضع المستهدف To-Be v0.3. [PFC] = Pending Factory Confirmation (قيد تأكيد
+                        المصنع)
+                    </div>
+                </div>
             </main>
-
-            <!-- Process Flowchart Part 1 (Gate input to decision) -->
-            <div class="mermaid-card">
-                <div class="flowchart-caption" style="margin-top:0; margin-bottom:0.65rem;">
-                    المرحلة 03 – الخلط الآلي وتجهيز الخلطة (STAGE 03 – Automatic Mixing) – الجزء 1
-                </div>
-
-                <div class="mermaid">
-                    flowchart TD
-                    START(["بداية: أمر إنتاج بلوك مجدول"])
-                    A["أمر الإنتاج + وصفة Design Mix أو BOM معتمدة"]
-                    B["قائمة الجاهزية: القالب والفاكيوم والمواد"]
-                    G1{"هل قائمة الجاهزية مكتملة؟"}
-                    R1["استكمال الجاهزية قبل بدء الخلط"]
-                    C["تحديد المواد والكميات المطلوبة حسب الوصفة"]
-                    D["وزن المكونات بالميزان الرقمي ونسبة الماء W/C"]
-                    G2{"هل الأوزان مطابقة للوصفة؟ التسامح 0.5% PFC"}
-                    R2["إعادة فحص الوزن وتصحيحه"]
-                    E["خلط جاف أولا - المدة PFC"]
-                    NEXT["استكمال حقن المواد والخلط والفحص والصب - يتبع في الجزء 2"]
-
-                    START --> A
-                    A --> B
-                    B --> G1
-                    G1 -->|لا| R1
-                    R1 -->|إعادة| B
-                    G1 -->|نعم| C
-                    C --> D
-                    D --> G2
-                    G2 -->|لا| R2
-                    R2 -->|إعادة الوزن| D
-                    G2 -->|نعم| E
-                    E --> NEXT
-
-                    classDef terminal fill:#0f172a,stroke:#0f172a,stroke-width:2px,color:#ffffff,font-weight:bold
-                    classDef step fill:#f8fafc,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
-                    classDef io fill:#f1f5f9,stroke:#475569,stroke-width:1.5px,color:#0f172a
-                    classDef gate fill:#fffbeb,stroke:#d97706,stroke-width:2px,color:#92400e,font-weight:bold
-                    classDef reject fill:#fff1f2,stroke:#e11d48,stroke-width:2px,color:#9f1239,font-weight:bold
-                    classDef done fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#065f46,font-weight:bold
-
-                    class START terminal
-                    class A io
-                    class B,C,D,E step
-                    class G1,G2 gate
-                    class R1,R2 reject
-                    class NEXT done
-                </div>
-
-                <div class="flowchart-legend">
-                    المصدر: وثيقة الوضع المستهدف To-Be v0.3. [PFC] = Pending Factory Confirmation (قيد تأكيد
-                    المصنع)
-                </div>
-            </div>
 
             <footer class="page-footer">
                 <span>وثيقة الوضع المستهدف</span>
@@ -3727,6 +3960,79 @@
                         class P2_R2,P2_R3,P2_R5 reject;</div>
                     <div class="flowchart-legend">
                         المصدر: وثيقة الوضع المستهدف To-Be v0.3. [PFC] = Pending Factory Confirmation (قيد تأكيد المصنع)
+                    </div>
+                </div>
+
+                <!-- سيناريوهات المرحلة 3 -->
+                <div
+                    style="margin-top:0.65rem; background:#ffffff; border:1px solid var(--border-color); border-radius:10px; padding:0.65rem 0.85rem; text-align:right; direction:rtl;">
+                    <div
+                        style="font-size:0.84rem; font-weight:800; color:var(--primary); margin-bottom:0.5rem; border-bottom:1px solid var(--border-light); padding-bottom:0.3rem;">
+                        سيناريوهات التشغيل والقرار — المرحلة 3: الخلط الآلي
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.55rem;">
+                        <div class="callout-box success"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#065f46; margin-bottom:0.25rem;">
+                                السيناريو 1: قبول الخلطة</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> جميع الأوزان والنسب مطابقة للوصفة، والخلطة متجانسة.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">اعتماد الخلطة.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل Batch ID.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">إرسال الخلطة إلى مرحلة
+                                    الصب.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#065f46;">
+                                <strong>النتيجة:</strong> الخلطة مقبولة وجاهزة للصب.
+                            </p>
+                        </div>
+
+                        <div class="callout-box danger"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#9f1239; margin-bottom:0.25rem;">
+                                السيناريو 2: رفض الخلطة</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> وجود خطأ في الأوزان أو النسب أو عدم تجانس واضح.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">إيقاف الخلطة.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">عزل الـ Batch.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل سبب عدم
+                                    المطابقة.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">منع استخدام الخلطة قبل
+                                    اتخاذ القرار.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#9f1239;">
+                                <strong>النتيجة:</strong> الخلطة مرفوضة.
+                            </p>
+                        </div>
+
+                        <div class="callout-box warning"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#92400e; margin-bottom:0.25rem;">
+                                السيناريو 3: تصحيح الخلطة</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> الخطأ قابل للتصحيح وفق الوصفة والإجراء المعتمد.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تعديل المكونات
+                                    حسب القرار الفني.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">إعادة الخلط.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">إعادة الفحص.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#92400e;">
+                                <strong>النتيجة:</strong> إما قبول الخلطة أو رفضها إذا فشلت إعادة الفحص.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </main>
@@ -3900,57 +4206,57 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Process Flowchart Part 1 (Gate input to decision) -->
+                <div class="mermaid-card">
+                    <div class="flowchart-caption" style="margin-top:0; margin-bottom:0.65rem;">
+                        المرحلة 04 – الصب في القالب وتكوين البلوك (STAGE 04 – Block Casting) – الجزء 1
+                    </div>
+
+                    <div class="mermaid">
+                        flowchart TD
+                        START(["بداية: وصول الخلطة وجاهزية القالب"])
+                        A["خلطة التيرازو دفعتان 5+5 طن وقالب جاهز"]
+                        B["فحص سلامة القالب ونظافته واستقامته"]
+                        G1{"هل القالب جاهز؟"}
+                        R1["تنظيف القالب أو إصلاحه - أمر صيانة عند التشوه"]
+                        C["دهان مادة العزل بطبقة رقيقة"]
+                        D["توليد رقم البلوك Block ID وتثبيت بطاقة التتبع"]
+                        E["توثيق رقم القالب ورقم البلوك"]
+                        F["صب الدفعة الأولى 5 طن وتشغيل هزازات القاعدة"]
+                        NEXT["استكمال الصب والفاكيوم والضغط - يتبع في الجزء 2"]
+
+                        START --> A
+                        A --> B
+                        B --> G1
+                        G1 -->|لا| R1
+                        R1 -->|إعادة الفحص| B
+                        G1 -->|نعم| C
+                        C --> D
+                        D --> E
+                        E --> F
+                        F --> NEXT
+
+                        classDef terminal fill:#0f172a,stroke:#0f172a,stroke-width:2px,color:#ffffff,font-weight:bold
+                        classDef step fill:#f8fafc,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
+                        classDef io fill:#f1f5f9,stroke:#475569,stroke-width:1.5px,color:#0f172a
+                        classDef gate fill:#fffbeb,stroke:#d97706,stroke-width:2px,color:#92400e,font-weight:bold
+                        classDef reject fill:#fff1f2,stroke:#e11d48,stroke-width:2px,color:#9f1239,font-weight:bold
+                        classDef done fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#065f46,font-weight:bold
+
+                        class START terminal
+                        class A,D io
+                        class B,C,E,F step
+                        class G1 gate
+                        class R1 reject
+                        class NEXT done
+                    </div>
+
+                    <div class="flowchart-legend">
+                        المصدر: وثيقة الوضع المستهدف To-Be v0.3. [PFC] = Pending Factory Confirmation (قيد تأكيد المصنع)
+                    </div>
+                </div>
             </main>
-
-            <!-- Process Flowchart Part 1 (Gate input to decision) -->
-            <div class="mermaid-card">
-                <div class="flowchart-caption" style="margin-top:0; margin-bottom:0.65rem;">
-                    المرحلة 04 – الصب في القالب وتكوين البلوك (STAGE 04 – Block Casting) – الجزء 1
-                </div>
-
-                <div class="mermaid">
-                    flowchart TD
-                    START(["بداية: وصول الخلطة وجاهزية القالب"])
-                    A["خلطة التيرازو دفعتان 5+5 طن وقالب جاهز"]
-                    B["فحص سلامة القالب ونظافته واستقامته"]
-                    G1{"هل القالب جاهز؟"}
-                    R1["تنظيف القالب أو إصلاحه - أمر صيانة عند التشوه"]
-                    C["دهان مادة العزل بطبقة رقيقة"]
-                    D["توليد رقم البلوك Block ID وتثبيت بطاقة التتبع"]
-                    E["توثيق رقم القالب ورقم البلوك"]
-                    F["صب الدفعة الأولى 5 طن وتشغيل هزازات القاعدة"]
-                    NEXT["استكمال الصب والفاكيوم والضغط - يتبع في الجزء 2"]
-
-                    START --> A
-                    A --> B
-                    B --> G1
-                    G1 -->|لا| R1
-                    R1 -->|إعادة الفحص| B
-                    G1 -->|نعم| C
-                    C --> D
-                    D --> E
-                    E --> F
-                    F --> NEXT
-
-                    classDef terminal fill:#0f172a,stroke:#0f172a,stroke-width:2px,color:#ffffff,font-weight:bold
-                    classDef step fill:#f8fafc,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
-                    classDef io fill:#f1f5f9,stroke:#475569,stroke-width:1.5px,color:#0f172a
-                    classDef gate fill:#fffbeb,stroke:#d97706,stroke-width:2px,color:#92400e,font-weight:bold
-                    classDef reject fill:#fff1f2,stroke:#e11d48,stroke-width:2px,color:#9f1239,font-weight:bold
-                    classDef done fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#065f46,font-weight:bold
-
-                    class START terminal
-                    class A,D io
-                    class B,C,E,F step
-                    class G1 gate
-                    class R1 reject
-                    class NEXT done
-                </div>
-
-                <div class="flowchart-legend">
-                    المصدر: وثيقة الوضع المستهدف To-Be v0.3. [PFC] = Pending Factory Confirmation (قيد تأكيد المصنع)
-                </div>
-            </div>
 
             <footer class="page-footer">
                 <span>وثيقة الوضع المستهدف</span>
@@ -4043,6 +4349,80 @@
                         المصدر: وثيقة الوضع المستهدف To-Be v0.3. [PFC] = Pending Factory Confirmation (قيد تأكيد المصنع)
                     </div>
 
+                </div>
+
+                <!-- سيناريوهات المرحلة 4 -->
+                <div
+                    style="margin-top:0.65rem; background:#ffffff; border:1px solid var(--border-color); border-radius:10px; padding:0.65rem 0.85rem; text-align:right; direction:rtl;">
+                    <div
+                        style="font-size:0.84rem; font-weight:800; color:var(--primary); margin-bottom:0.5rem; border-bottom:1px solid var(--border-light); padding-bottom:0.3rem;">
+                        سيناريوهات التشغيل والقرار — المرحلة 4: الصب وتكوين البلوك
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.55rem;">
+                        <div class="callout-box success"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#065f46; margin-bottom:0.25rem;">
+                                السيناريو 1: قبول البلوك</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> القالب جاهز، والخلطة تم صبها بصورة صحيحة، ولا توجد عيوب مؤثرة.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل البلوك.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">إعطاؤه رقم تعريف.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">نقله إلى المرحلة
+                                    التالية.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#065f46;">
+                                <strong>النتيجة:</strong> البلوك مقبول.
+                            </p>
+                        </div>
+
+                        <div class="callout-box warning"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#92400e; margin-bottom:0.25rem;">
+                                السيناريو 2: Hold</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> ظهور عيب يحتاج إلى تقييم QC.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">وضع البلوك على
+                                    Hold.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل الملاحظة.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">إجراء الفحص والتقييم.
+                                </li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#92400e;">
+                                <strong>النتيجة:</strong> إما قبول البلوك أو إعادة معالجته أو رفضه.
+                            </p>
+                        </div>
+
+                        <div class="callout-box danger"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#9f1239; margin-bottom:0.25rem;">
+                                السيناريو 3: رفض البلوك</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> وجود عيب جوهري لا يمكن معالجته.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">عزل البلوك.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل سبب الرفض.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل الهالك عند
+                                    الحاجة.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">اتخاذ قرار التخلص أو
+                                    إعادة الاستخدام حسب الحالة.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#9f1239;">
+                                <strong>النتيجة:</strong> البلوك مرفوض.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </main>
 
@@ -4313,7 +4693,7 @@
 
                 <div class="mermaid-card">
                     <div class="flowchart-caption" style="margin-top:0; margin-bottom:0.65rem;">
-                        المرحلة 05 – سحب الهواء والكبس تحت الفاكيوم (STAGE 05 – Vacuum De-airing) – الجزء 2[cite: 15]
+                        المرحلة 05 – سحب الهواء والكبس تحت الفاكيوم (STAGE 05 – Vacuum De-airing) – الجزء 2
                     </div>
                     <div class="mermaid">flowchart TD
                         P2_F["تطبيق الكبس الهيدروليكي - وارد في To-Be فقط PFC"]
@@ -4361,7 +4741,78 @@
                         class P2_R2,P2_R3,P2_R4 reject;</div>
                     <div class="flowchart-legend">
                         المصدر: وثيقة الوضع المستهدف To-Be v0.3. [PFC] = Pending Factory Confirmation (قيد تأكيد
-                        المصنع)[cite: 15]
+                        المصنع)
+                    </div>
+                </div>
+
+                <!-- سيناريوهات المرحلة 5 -->
+                <div
+                    style="margin-top:0.65rem; background:#ffffff; border:1px solid var(--border-color); border-radius:10px; padding:0.65rem 0.85rem; text-align:right; direction:rtl;">
+                    <div
+                        style="font-size:0.84rem; font-weight:800; color:var(--primary); margin-bottom:0.5rem; border-bottom:1px solid var(--border-light); padding-bottom:0.3rem;">
+                        سيناريوهات التشغيل والقرار — المرحلة 5: سحب الهواء والكبس Vacuum De-airing
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.55rem;">
+                        <div class="callout-box success"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#065f46; margin-bottom:0.25rem;">
+                                السيناريو 1: قبول البلوك</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> قيم الفاكيوم والكبس والنتائج التشغيلية ضمن الحدود المطلوبة.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">اعتماد البلوك.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل نتائج
+                                    العملية.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">إرساله إلى مرحلة فك
+                                    القالب والمعالجة.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#065f46;">
+                                <strong>النتيجة:</strong> البلوك مقبول.
+                            </p>
+                        </div>
+
+                        <div class="callout-box danger"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#9f1239; margin-bottom:0.25rem;">
+                                السيناريو 2: فشل العملية</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> عدم تحقيق مستوى الفاكيوم أو الكبس المطلوب أو ظهور عيب مؤثر.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">إيقاف العملية.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل سبب الفشل.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">عزل البلوك.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">تقييم إمكانية إعادة
+                                    المعالجة.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#9f1239;">
+                                <strong>النتيجة:</strong> رفض أو إعادة معالجة.
+                            </p>
+                        </div>
+
+                        <div class="callout-box warning"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#92400e; margin-bottom:0.25rem;">
+                                السيناريو 3: إعادة معالجة</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> المشكلة قابلة للتصحيح.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">إعادة العملية ضمن
+                                    الحدود المعتمدة.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">إعادة الفحص.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#92400e;">
+                                <strong>النتيجة:</strong> قبول البلوك عند نجاح الفحص أو رفضه عند استمرار المشكلة.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </main>
@@ -4629,7 +5080,7 @@
 
                 <div class="mermaid-card">
                     <div class="flowchart-caption" style="margin-top:0; margin-bottom:0.65rem;">
-                        المرحلة 06 – فك القوالب والمعالجة (STAGE 06 – Demoulding &amp; Curing) – الجزء 2[cite: 15]
+                        المرحلة 06 – فك القوالب والمعالجة (STAGE 06 – Demoulding &amp; Curing) – الجزء 2
                     </div>
                     <div class="mermaid">flowchart TD
                         P2_G["اكتمال الحد الأدنى للمعالجة 14 يوما PFC"]
@@ -4677,7 +5128,79 @@
                         class P2_R2,P2_R3 reject;</div>
                     <div class="flowchart-legend">
                         المصدر: وثيقة الوضع المستهدف To-Be v0.3. [PFC] = Pending Factory Confirmation (قيد تأكيد
-                        المصنع)[cite: 15]
+                        المصنع)
+                    </div>
+                </div>
+
+                <!-- سيناريوهات المرحلة 6 -->
+                <div
+                    style="margin-top:0.65rem; background:#ffffff; border:1px solid var(--border-color); border-radius:10px; padding:0.65rem 0.85rem; text-align:right; direction:rtl;">
+                    <div
+                        style="font-size:0.84rem; font-weight:800; color:var(--primary); margin-bottom:0.5rem; border-bottom:1px solid var(--border-light); padding-bottom:0.3rem;">
+                        سيناريوهات التشغيل والقرار — المرحلة 6: فك القالب والمعالجة والإنضاج
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.55rem;">
+                        <div class="callout-box success"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#065f46; margin-bottom:0.25rem;">
+                                السيناريو 1: قبول البلوك</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> البلوك سليم، وفترة المعالجة/الإنضاج مكتملة، والنتائج مقبولة.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">اعتماد البلوك.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل نتائج
+                                    الفحص.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">تحديث حالته إلى جاهز
+                                    للمرحلة التالية.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#065f46;">
+                                <strong>النتيجة:</strong> البلوك مفرج عنه للإنتاج.
+                            </p>
+                        </div>
+
+                        <div class="callout-box warning"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#92400e; margin-bottom:0.25rem;">
+                                السيناريو 2: استمرار المعالجة</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> البلوك يحتاج إلى وقت أو معالجة إضافية.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">إبقاء البلوك في
+                                    منطقة المعالجة.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل الحالة.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">إعادة الفحص بعد انتهاء
+                                    المدة المطلوبة.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#92400e;">
+                                <strong>النتيجة:</strong> إعادة تقييم البلوك.
+                            </p>
+                        </div>
+
+                        <div class="callout-box danger"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#9f1239; margin-bottom:0.25rem;">
+                                السيناريو 3: رفض البلوك</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> وجود تلف أو عيب يمنع استخدام البلوك.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">عزله.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل سبب الرفض.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">تحديد إمكانية إعادة
+                                    المعالجة أو التخلص منه.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#9f1239;">
+                                <strong>النتيجة:</strong> البلوك مرفوض.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </main>
@@ -4961,8 +5484,7 @@
                 <div class="mermaid-card">
                     <div class="flowchart-caption" style="margin-top:0; margin-bottom:0.65rem;">
                         المرحلة 07 – تقطيع البلوك إلى ألواح باستخدام المناشير (STAGE 07 – Gang Saw Slabbing) – الجزء
-                        2[cite:
-                        17]
+                        2
                     </div>
                     <div class="mermaid">flowchart TD
                         P2_G["اكتمال النشر وسحب الألواح وغسلها من الروبة"]
@@ -5008,7 +5530,75 @@
                         class P2_R2 reject;</div>
                     <div class="flowchart-legend">
                         المصدر: وثيقة الوضع المستهدف To-Be v0.3. [PFC] = Pending Factory Confirmation (قيد تأكيد
-                        المصنع)[cite: 17]
+                        المصنع)
+                    </div>
+                </div>
+
+                <!-- سيناريوهات المرحلة 7 -->
+                <div
+                    style="margin-top:0.65rem; background:#ffffff; border:1px solid var(--border-color); border-radius:10px; padding:0.65rem 0.85rem; text-align:right; direction:rtl;">
+                    <div
+                        style="font-size:0.84rem; font-weight:800; color:var(--primary); margin-bottom:0.5rem; border-bottom:1px solid var(--border-light); padding-bottom:0.3rem;">
+                        سيناريوهات التشغيل والقرار — المرحلة 7: تقطيع البلوك إلى ألواح
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.55rem;">
+                        <div class="callout-box success"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#065f46; margin-bottom:0.25rem;">
+                                السيناريو 1: قبول الألواح</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> السمك والأبعاد وجودة القطع ضمن الحدود المطلوبة.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">اعتماد الألواح.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل الكميات.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">نقلها إلى مرحلة الجلي
+                                    والتلميع.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#065f46;">
+                                <strong>النتيجة:</strong> الألواح مقبولة.
+                            </p>
+                        </div>
+
+                        <div class="callout-box danger"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#9f1239; margin-bottom:0.25rem;">
+                                السيناريو 2: رفض الألواح</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> السمك أو الأبعاد أو العيوب خارج حدود القبول.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">عزل الألواح غير
+                                    المطابقة.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل العيب.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">تسجيل كمية الهالك.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#9f1239;">
+                                <strong>النتيجة:</strong> الألواح مرفوضة.
+                            </p>
+                        </div>
+
+                        <div class="callout-box warning"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#92400e; margin-bottom:0.25rem;">
+                                السيناريو 3: إعادة تشغيل / معالجة</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> العيب أو الانحراف يمكن تصحيحه.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">إعادة التقطيع أو
+                                    المعالجة.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">إعادة الفحص.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#92400e;">
+                                <strong>النتيجة:</strong> قبول الألواح بعد نجاح الفحص أو رفضها.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </main>
@@ -5285,8 +5875,7 @@
                 <div class="mermaid-card">
                     <div class="flowchart-caption" style="margin-top:0; margin-bottom:0.65rem;">
                         المرحلة 08 – الجلي والتلميع والمعالجة السطحية (STAGE 08 – Grinding &amp; Polishing) – الجزء
-                        2[cite:
-                        15]
+                        2
                     </div>
                     <div class="mermaid">flowchart TD
                         P2_F["تلميع متدرج"]
@@ -5334,7 +5923,96 @@
                         class P2_R2,P2_R3 reject;</div>
                     <div class="flowchart-legend">
                         المصدر: وثيقة الوضع المستهدف To-Be v0.3. [PFC] = Pending Factory Confirmation (قيد تأكيد
-                        المصنع)[cite: 15]
+                        المصنع)
+                    </div>
+                </div>
+
+                <!-- سيناريوهات المرحلة 8 -->
+                <div
+                    style="margin-top:0.65rem; background:#ffffff; border:1px solid var(--border-color); border-radius:10px; padding:0.65rem 0.85rem; text-align:right; direction:rtl;">
+                    <div
+                        style="font-size:0.84rem; font-weight:800; color:var(--primary); margin-bottom:0.5rem; border-bottom:1px solid var(--border-light); padding-bottom:0.3rem;">
+                        سيناريوهات التشغيل والقرار — المرحلة 8: الجلي والتلميع
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.55rem;">
+                        <div class="callout-box success"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#065f46; margin-bottom:0.25rem;">
+                                السيناريو 1: قبول اللوح</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> مستوى اللمعان والمظهر النهائي مطابقان للمواصفات.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">اعتماد اللوح.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل نتيجة QC.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">نقله إلى مرحلة القطع
+                                    والتفصيل.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#065f46;">
+                                <strong>النتيجة:</strong> اللوح مقبول وجاهز للقطع.
+                            </p>
+                        </div>
+
+                        <div class="callout-box warning"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#92400e; margin-bottom:0.25rem;">
+                                السيناريو 2: إعادة التلميع</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> وجود عيب سطحي قابل للإصلاح.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">إعادة التلميع.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">معالجة العيب
+                                    موضعيًا عند الحاجة.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">إعادة الفحص.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#92400e;">
+                                <strong>النتيجة:</strong> إما قبول اللوح أو الانتقال إلى التصنيف/الرفض.
+                            </p>
+                        </div>
+
+                        <div class="callout-box info" style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#0369a1; margin-bottom:0.25rem;">
+                                السيناريو 3: Grade B</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> العيب غير قابل للإصلاح لكنه لا يمنع استخدام اللوح كدرجة ثانية.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تصنيف اللوح Grade
+                                    B.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل سبب
+                                    التصنيف.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">توجيهه للاستخدام
+                                    المناسب.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#0369a1;">
+                                <strong>النتيجة:</strong> اللوح مقبول كدرجة ثانية.
+                            </p>
+                        </div>
+
+                        <div class="callout-box danger"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#9f1239; margin-bottom:0.25rem;">
+                                السيناريو 4: رفض</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> العيب مؤثر ولا يمكن إصلاحه أو تصنيفه كدرجة ثانية.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل الرفض.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">عزل اللوح.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">تسجيل الهالك.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#9f1239;">
+                                <strong>النتيجة:</strong> اللوح مرفوض.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </main>
@@ -5589,9 +6267,6 @@
             </footer>
         </section>
 
-
-
-        ```html
         <!-- ================= PAGE 40: STAGE 9 PART 2 (CUSTOM CUTTING & PACKAGING CONT.) ================= -->
         <section class="a4-page" id="page-40">
             <header class="page-header">
@@ -5683,6 +6358,78 @@
                         المصنع)
                     </div>
                 </div>
+
+                <!-- سيناريوهات المرحلة 9 -->
+                <div
+                    style="margin-top:0.65rem; background:#ffffff; border:1px solid var(--border-color); border-radius:10px; padding:0.65rem 0.85rem; text-align:right; direction:rtl;">
+                    <div
+                        style="font-size:0.84rem; font-weight:800; color:var(--primary); margin-bottom:0.5rem; border-bottom:1px solid var(--border-light); padding-bottom:0.3rem;">
+                        سيناريوهات التشغيل والقرار — المرحلة 9: القطع والتفصيل والتغليف
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.55rem;">
+                        <div class="callout-box success"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#065f46; margin-bottom:0.25rem;">
+                                السيناريو 1: قبول جميع القطع</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> الأبعاد والمظهر والتشطيب مطابقون لأمر العميل.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">اعتماد القطع.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تنفيذ التغليف.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">تجهيزها للشحن.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#065f46;">
+                                <strong>النتيجة:</strong> المنتج جاهز للتسليم.
+                            </p>
+                        </div>
+
+                        <div class="callout-box warning"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#92400e; margin-bottom:0.25rem;">
+                                السيناريو 2: إعادة العمل</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> وجود عيب يمكن إصلاحه بإعادة التشذيب أو إعادة القطع/التشطيب.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">إعادة العمل.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">إعادة الفحص.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">اعتماد القطعة عند
+                                    المطابقة.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#92400e;">
+                                <strong>النتيجة:</strong> القطعة تعود إلى مسار القبول.
+                            </p>
+                        </div>
+
+                        <div class="callout-box danger"
+                            style="margin:0; padding:0.55rem 0.7rem; border-right-width:4px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#9f1239; margin-bottom:0.25rem;">
+                                السيناريو 3: رفض القطعة</div>
+                            <p style="font-size:0.73rem; margin:0 0 0.25rem 0; line-height:1.45;">
+                                <strong>الشرط:</strong> القطعة غير قابلة للإصلاح أو لا تحقق متطلبات العميل.
+                            </p>
+                            <div style="font-size:0.73rem; font-weight:700; color:var(--primary);">الإجراء:</div>
+                            <ul style="margin:0.15rem 0 0.25rem 0; padding-right:1.1rem;">
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل القطعة
+                                    المرفوضة.</li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل سبب الرفض.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0.15rem; line-height:1.4;">تسجيل الهالك.
+                                </li>
+                                <li style="font-size:0.72rem; margin-bottom:0; line-height:1.4;">تحديد الحاجة إلى قطعة
+                                    بديلة.</li>
+                            </ul>
+                            <p style="font-size:0.73rem; margin:0; line-height:1.45; color:#9f1239;">
+                                <strong>النتيجة:</strong> القطعة مرفوضة ويتم اتخاذ إجراء بديل لاستكمال أمر العميل.
+                            </p>
+                        </div>
+                    </div>
+                </div>
             </main>
 
             <footer class="page-footer">
@@ -5691,7 +6438,6 @@
                 <span>الصفحة 40 من 53</span>
             </footer>
         </section>
-        ```
 
         <!-- ================= PAGE 41: STAGE 9 SOP & KPIS (CUSTOM CUTTING & PACKAGING) ================= -->
         <section class="a4-page" id="page-41">
@@ -5701,9 +6447,7 @@
                     <div style="border-right: 2px solid #cbd5e1; padding-right: 0.65rem;">
                         <strong style="color:var(--primary); font-size:0.82rem; display:block;">Terrazzo -
                             تيرازو</strong>
-                        <span style="font-size:0.7rem; color:var(--text-muted);">وثيقة الوضع المستهدف (To-Be
-                            Document) —
-                            إصدار v0.3</span>
+                        <span style="font-size:0.7rem; color:var(--text-muted);">To Be Document</span>
                     </div>
                 </div>
                 <div class="doc-meta-header">
@@ -5826,9 +6570,7 @@
                     <div style="border-right: 2px solid #cbd5e1; padding-right: 0.65rem;">
                         <strong style="color:var(--primary); font-size:0.82rem; display:block;">Terrazzo -
                             تيرازو</strong>
-                        <span style="font-size:0.7rem; color:var(--text-muted);">وثيقة الوضع المستهدف (To-Be
-                            Document) —
-                            إصدار v0.3</span>
+                        <span style="font-size:0.7rem; color:var(--text-muted);">To Be Document</span>
                     </div>
                 </div>
                 <div class="doc-meta-header">
@@ -5859,63 +6601,106 @@
                     </div>
                 </div>
 
-                <!-- Process Flowchart with Accept/Reject -->
-                <div class="process-flowchart-box">
-                    <div class="pflow-header">
-                        <div class="pflow-title">
-                            <span class="badge badge-sop">Flowchart 10</span>
-                            <span>مخطط تدفق تخطيط الإنتاج وجدولة المخازن (Planning & Dispatch Flow)</span>
-                        </div>
-                        <span class="badge badge-proposed">[Gate: Material & Capacity Check]</span>
+                <div class="mermaid-card">
+
+                    <div class="flowchart-caption" style="margin-top:0; margin-bottom:0.65rem;">
+                        العمليات المساندة 16.1 و16.2 – تخطيط الإنتاج وإدارة المخازن
+                        (Production Planning &amp; Warehouse Management)
                     </div>
 
-                    <div class="pflow-diagram">
-                        <div class="pflow-step">
-                            1. استلام أوامر البيع ومراجعة المواصفات الفنية ⬅ تشغيل حسابات تخطيط الاحتياجات من
-                            الخامات
-                            (MRP)
-                        </div>
-                        <div class="pflow-arrow">▼</div>
-                        <div class="pflow-step">
-                            2. التحقق من توافر خامات الخلط والقوالب الشاغرة وطاقات المناشير وخط الجلي
-                        </div>
-                        <div class="pflow-arrow">▼</div>
-                        <div class="pflow-decision">
-                            بوابة القرار: هل الخامات كاملة ومفحوصة والطاقات الإنتاجية متاحة للجدولة دون تعارض؟
-                        </div>
-                        <div class="pflow-branches">
-                            <div class="pflow-branch-accept">
-                                <div class="pflow-branch-accept-title">
-                                    <span>✔ مسار إطلاق أوامر التشغيل (Release & Dispatch)</span>
-                                </div>
-                                <div class="pflow-branch-accept-desc">
-                                    <ul>
-                                        <li>إصدار أوامر الإنتاج الرسمية في سجل المصنع برقم تسلسلي موحد.</li>
-                                        <li>حجز وصرف الخامات المطلوبة من مستودع الخامات فورا برقم الدفعة.</li>
-                                        <li>توزيع جدول الصب وجدول النشر وجدول التلميع على مشرفي فترات التشغيل.</li>
-                                        <li>متابعة تحقيق مستهدفات الإنتاج اليومية وتحديث لوحة المتابعة التشغيلية.
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="pflow-branch-reject">
-                                <div class="pflow-branch-reject-title">
-                                    <span>✖ مسار العجز وإعادة الجدولة (Shortage & Re-plan)</span>
-                                </div>
-                                <div class="pflow-branch-reject-desc">
-                                    <ul>
-                                        <li>إذا كان هناك نقص في الخامات: إصدار طلب شراء عاجل (PR) لإدارة المشتريات.
-                                        </li>
-                                        <li>إعادة ترتيب أولويات أوامر التشغيل حسب تواريخ استحقاق تسليم العملاء.</li>
-                                        <li>إخطار إدارة المبيعات فورا بأي تأخير متوقع لتحديث التزامات المشروعات.
-                                        </li>
-                                        <li>حظر إطلاق أمر التشغيل جزئياً إذا كان النقص في أحد المكونات الحرجة (BOM).
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="mermaid">
+                        flowchart TD
+
+                        START(["بداية: أوامر البيع المعتمدة وتوقعات الطلب الشهرية"])
+
+                        A["استلام أوامر البيع ومراجعة المواصفات الفنية"]
+
+                        B["تشغيل حسابات تخطيط الاحتياجات من الخامات MRP"]
+
+                        C["التحقق من أرصدة الخامات والمواد نصف المصنعة"]
+
+                        D["التحقق من أن الخامات كاملة ومفحوصة"]
+
+                        E["التحقق من القوالب الشاغرة وطاقات المناشير وخط الجلي وخطط الصيانة"]
+
+                        G1{"هل الخامات كاملة ومفحوصة والطاقات الإنتاجية متاحة للجدولة دون تعارض؟"}
+
+                        R1["تحديد العجز أو التعارض وإعادة ترتيب أولويات أوامر التشغيل"]
+
+                        R2{"هل يوجد نقص في خامة حرجة؟"}
+
+                        R3["إصدار طلب شراء عاجل PR لإدارة المشتريات"]
+
+                        R4["حظر إطلاق أمر التشغيل جزئياً إذا كان النقص في مكون حرج من BOM"]
+
+                        R5["إخطار إدارة المبيعات بأي تأخير متوقع"]
+
+                        R6["إعادة جدولة أوامر التشغيل حسب تواريخ استحقاق العملاء"]
+
+                        H["إصدار أوامر الإنتاج الرسمية في سجل المصنع برقم تسلسلي موحد"]
+
+                        I["حجز وصرف الخامات المطلوبة من مستودع الخامات برقم الدفعة"]
+
+                        J["توزيع جدول الصب وجدول النشر وجدول التلميع على مشرفي فترات التشغيل"]
+
+                        K["متابعة تحقيق مستهدفات الإنتاج اليومية وتحديث لوحة المتابعة التشغيلية"]
+
+                        L["تسجيل حركة صرف المواد الخام لحظياً خلال فترة التشغيل"]
+
+                        M["تحديث مواقع التخزين المكودة Bin Locations"]
+
+                        N["إجراء الجرد الدوري المستمر Cycle Counting ومطابقة الأرصدة الفعلية مع السجلات"]
+
+                        NEXT(["نهاية دورة التخطيط والصرف والمتابعة المخزنية"])
+
+                        START --> A
+                        A --> B
+                        B --> C
+                        C --> D
+                        D --> E
+                        E --> G1
+
+                        G1 -->|لا| R1
+                        R1 --> R2
+
+                        R2 -->|نعم| R3
+                        R3 --> R4
+                        R4 --> R5
+                        R5 --> R6
+
+                        R2 -->|لا| R5
+                        R6 --> G1
+
+                        G1 -->|نعم| H
+                        H --> I
+                        I --> J
+                        J --> K
+                        K --> L
+                        L --> M
+                        M --> N
+                        N --> NEXT
+
+                        classDef terminal fill:#0f172a,stroke:#0f172a,stroke-width:2px,color:#ffffff,font-weight:bold
+                        classDef step fill:#f8fafc,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
+                        classDef io fill:#f1f5f9,stroke:#475569,stroke-width:1.5px,color:#0f172a
+                        classDef gate fill:#fffbeb,stroke:#d97706,stroke-width:2px,color:#92400e,font-weight:bold
+                        classDef reject fill:#fff1f2,stroke:#e11d48,stroke-width:2px,color:#9f1239,font-weight:bold
+                        classDef done fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#065f46,font-weight:bold
+
+                        class START terminal
+                        class A,B,C,D,E,H,I,J,K,L,M,N step
+                        class G1,R2 gate
+                        class R1,R3,R4,R5,R6 reject
+                        class NEXT done
+
                     </div>
+
+                    <div class="flowchart-legend">
+                        المصدر: وثيقة الوضع المستهدف To-Be v0.3.
+                        [PFC] = Pending Factory Confirmation (قيد تأكيد المصنع).
+                        مؤشرات الأداء SUP-01 إلى SUP-05 مقترحة [Proposed] ولا تمثل معايير تشغيلية معتمدة.
+                    </div>
+
                 </div>
 
                 <!-- SOP Details -->
@@ -6007,6 +6792,7 @@
                         </tbody>
                     </table>
                 </div>
+
             </main>
 
             <footer class="page-footer">
@@ -6024,9 +6810,7 @@
                     <div style="border-right: 2px solid #cbd5e1; padding-right: 0.65rem;">
                         <strong style="color:var(--primary); font-size:0.82rem; display:block;">Terrazzo -
                             تيرازو</strong>
-                        <span style="font-size:0.7rem; color:var(--text-muted);">وثيقة الوضع المستهدف (To-Be
-                            Document) —
-                            إصدار v0.3</span>
+                        <span style="font-size:0.7rem; color:var(--text-muted);">To Be Document</span>
                     </div>
                 </div>
                 <div class="doc-meta-header">
@@ -6057,62 +6841,99 @@
                     </div>
                 </div>
 
-                <!-- Process Flowchart with Accept/Reject -->
-                <div class="process-flowchart-box">
-                    <div class="pflow-header">
-                        <div class="pflow-title">
-                            <span class="badge badge-sop">Flowchart 11</span>
-                            <span>مخطط تدفق ضبط الجودة والـ NCR والصيانة الوقائية (Quality & Reliability
-                                Flow)</span>
-                        </div>
-                        <span class="badge badge-proposed">[Gate: Quality Compliance & Asset Health]</span>
+                <div class="mermaid-card">
+
+                    <div class="flowchart-caption" style="margin-top:0; margin-bottom:0.65rem;">
+                        العمليات المساندة – ضبط الجودة والـ NCR والصيانة الوقائية
+                        (Quality &amp; Reliability Flow)
                     </div>
 
-                    <div class="pflow-diagram">
-                        <div class="pflow-step">
-                            1. سحب عينات الفحص المرحلية ومراقبة مؤشرات أداء الماكينات (الحرارة، الاهتزاز، الضغط)
-                        </div>
-                        <div class="pflow-arrow">▼</div>
-                        <div class="pflow-step">
-                            2. إجراء الاختبارات المعملية ومطابقتها مع حدود السيطرة الإحصائية للمواصفات
-                        </div>
-                        <div class="pflow-arrow">▼</div>
-                        <div class="pflow-decision">
-                            بوابة القرار: هل العينات مطابقة للمواصفة القياسية والمعدات تعمل ضمن الحدود التشغيلية
-                            الآمنة؟
-                        </div>
-                        <div class="pflow-branches">
-                            <div class="pflow-branch-accept">
-                                <div class="pflow-branch-accept-title">
-                                    <span>✔ مسار الاعتماد والإفراج النظامي (Approve & Pass)</span>
-                                </div>
-                                <div class="pflow-branch-accept-desc">
-                                    <ul>
-                                        <li>إصدار شهادة الفحص المخبري واعتماد إفراج الدفعة للمرحلة التالية.</li>
-                                        <li>توثيق نتائج الاختبارات وربطها برقم الدفعة في سجل الجودة بالمصنع.</li>
-                                        <li>إغلاق أوامر الصيانة الوقائية المنجزة بنجاح وتحديث تاريخ الصيانة القادم.
-                                        </li>
-                                        <li>استمرار تشغيل خطوط الإنتاج بكفاءة واستقرار تشغيلي كامل.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="pflow-branch-reject">
-                                <div class="pflow-branch-reject-title">
-                                    <span>✖ مسار عدم المطابقة والإصلاح العاجل (NCR & Corrective Action)</span>
-                                </div>
-                                <div class="pflow-branch-reject-desc">
-                                    <ul>
-                                        <li>فتح محضر عدم مطابقة (NCR) فوري وتصنيف شدة العيب (حرج / رئيسي / ثانوي).
-                                        </li>
-                                        <li>عزل الدفعة المعيبة ماديا في منطقة الحجر بوضع بطاقة صفراء/حمراء.</li>
-                                        <li>تحليل السبب الجذري (Root Cause Analysis - 5 Whys) مع فريق التشغيل.</li>
-                                        <li>إصدار أمر صيانة طارئ إذا كان الانحراف ناتجا عن عطل أو خلل ميكانيكي
-                                            بالماكينة.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="mermaid">
+                        flowchart TD
+
+                        START(["بداية: بوابات الفحص المرحلية وخطط الصيانة الوقائية الدورية"])
+
+                        A["سحب عينات الفحص المرحلية ومراقبة مؤشرات أداء الماكينات<br>الحرارة، الاهتزاز، الضغط"]
+
+                        B["إجراء الاختبارات المعملية ومطابقة النتائج مع حدود السيطرة الإحصائية للمواصفات"]
+
+                        C["فحص حالة المعدات ومراجعة ساعات التشغيل وخطة الصيانة الوقائية"]
+
+                        G1{"هل العينات مطابقة للمواصفة القياسية والمعدات تعمل ضمن الحدود التشغيلية الآمنة؟"}
+
+                        P1["إصدار شهادة الفحص المخبري واعتماد إفراج الدفعة للمرحلة التالية"]
+
+                        P2["توثيق نتائج الاختبارات وربطها برقم الدفعة في سجل الجودة"]
+
+                        P3["إغلاق أوامر الصيانة الوقائية المنجزة بنجاح وتحديث تاريخ الصيانة القادم"]
+
+                        P4["استمرار تشغيل خطوط الإنتاج بكفاءة واستقرار تشغيلي"]
+
+                        R1["فتح محضر عدم مطابقة NCR وتصنيف شدة العيب<br>حرج / رئيسي / ثانوي"]
+
+                        R2["عزل الدفعة المعيبة مادياً في منطقة الحجر<br>ووضع بطاقة صفراء / حمراء"]
+
+                        R3["تحليل السبب الجذري Root Cause Analysis - 5 Whys<br>مع فريق التشغيل"]
+
+                        G2{"هل سبب عدم المطابقة مرتبط بعطل أو خلل ميكانيكي بالمعدة؟"}
+
+                        R4["إصدار أمر صيانة طارئ ومعالجة العطل أو الخلل الميكانيكي"]
+
+                        R5["تنفيذ الإجراء التصحيحي المطلوب وإعادة الفحص"]
+
+                        G3{"هل نتيجة إعادة الفحص مطابقة للمواصفة؟"}
+
+                        R6["استمرار الحجز وفتح / تحديث NCR واتخاذ إجراء تصحيحي إضافي"]
+
+                        NEXT(["نهاية: إفراج الدفعة أو إغلاق الإجراء التصحيحي والصيانة"])
+
+                        START --> A
+                        A --> B
+                        B --> C
+                        C --> G1
+
+                        G1 -->|نعم| P1
+                        P1 --> P2
+                        P2 --> P3
+                        P3 --> P4
+                        P4 --> NEXT
+
+                        G1 -->|لا| R1
+                        R1 --> R2
+                        R2 --> R3
+                        R3 --> G2
+
+                        G2 -->|نعم| R4
+                        R4 --> R5
+                        G2 -->|لا| R5
+
+                        R5 --> G3
+
+                        G3 -->|نعم| P1
+                        G3 -->|لا| R6
+                        R6 --> R3
+
+                        classDef terminal fill:#0f172a,stroke:#0f172a,stroke-width:2px,color:#ffffff,font-weight:bold
+                        classDef step fill:#f8fafc,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
+                        classDef io fill:#f1f5f9,stroke:#475569,stroke-width:1.5px,color:#0f172a
+                        classDef gate fill:#fffbeb,stroke:#d97706,stroke-width:2px,color:#92400e,font-weight:bold
+                        classDef reject fill:#fff1f2,stroke:#e11d48,stroke-width:2px,color:#9f1239,font-weight:bold
+                        classDef done fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#065f46,font-weight:bold
+
+                        class START terminal
+                        class A,B,C,P1,P2,P3,P4,R5 step
+                        class G1,G2,G3 gate
+                        class R1,R2,R3,R4,R6 reject
+                        class NEXT done
+
                     </div>
+
+                    <div class="flowchart-legend">
+                        المصدر: وثيقة الوضع المستهدف To-Be v0.3.
+                        [PFC] = Pending Factory Confirmation (قيد تأكيد المصنع).
+                        مؤشرات SUP-06 إلى SUP-10 مقترحة [Proposed] ولا تمثل معايير تشغيلية معتمدة.
+                    </div>
+
                 </div>
 
                 <!-- SOP Details -->
@@ -6222,9 +7043,7 @@
                     <div style="border-right: 2px solid #cbd5e1; padding-right: 0.65rem;">
                         <strong style="color:var(--primary); font-size:0.82rem; display:block;">Terrazzo -
                             تيرازو</strong>
-                        <span style="font-size:0.7rem; color:var(--text-muted);">وثيقة الوضع المستهدف (To-Be
-                            Document) —
-                            إصدار v0.3</span>
+                        <span style="font-size:0.7rem; color:var(--text-muted);">To Be Document</span>
                     </div>
                 </div>
                 <div class="doc-meta-header">
@@ -6257,94 +7076,73 @@
                     </div>
                 </div>
 
-                <!-- Process Flowchart with Accept/Reject -->
-                <div class="process-flowchart-box">
-                    <div class="pflow-header">
-                        <div class="pflow-title">
-                            <span class="badge badge-sop">Flowchart 12</span>
-                            <span>مخطط تدفق فرز الهالك ومعايرة الموازين (Recycling & Calibration Flow)</span>
-                        </div>
-                        <span class="badge badge-proposed">[Gate: Purity & Weighing Accuracy]</span>
+                <div class="mermaid-card">
+                    <div class="flowchart-caption" style="margin-top:0; margin-bottom:0.65rem;">
+                        العمليات المساندة – إدارة الهالك والتدوير ومعايرة الموازين
+                        (Flowchart 12 – Recycling &amp; Calibration Flow)
                     </div>
 
-                    <div class="pflow-diagram">
-                        <div class="pflow-step">
-                            1. تجميع هالك كسر الألواح وفرزه حسب اللون ⬅ وفحص دقة الموازين بالأوزان المعيارية
-                            المعتمدة
-                        </div>
-                        <div class="pflow-arrow">▼</div>
-                        <div class="pflow-step">
-                            2. فحص نقاء الهالك من الشوائب ومقارنة قراءات الموازين مع حدود الخطأ المسموح القانونية
-                        </div>
-                        <div class="pflow-decision">
-                            بوابة القرار: هل الهالك نقي وقابل لإعادة التكسير؟ وهل الموازين تعمل ضمن دقة
-                            &plusmn;0.1%؟
-                        </div>
-                        <div class="pflow-branches">
-                            <div class="pflow-branch-accept">
-                                <div class="pflow-branch-accept-title">
-                                    <span>✔ مسار التدوير واعتماد الميزان (Recycle & Certify)</span>
-                                </div>
-                                <div class="pflow-branch-accept-desc">
-                                    <ul>
-                                        <li>تغذية الهالك النقي لـ الـ 2 كسارة بالمرحلة 2 كمدخل خام نصف مصنع مجاني.
-                                        </li>
-                                        <li>احتساب قيمة التوفير المالي واسترداد التكلفة في سجل المصنع المحاسبي.</li>
-                                        <li>تثبيت ملصق المعايرة الأخضر الساري على شاشات الموازين المعتمدة.</li>
-                                        <li>السماح باستخدام الموازين في وزن الخامات وتذاكر البسكول وأوامر الصب.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="pflow-branch-reject">
-                                <div class="pflow-branch-reject-title">
-                                    <span>✖ مسار الاستبعاد والتوقف والمعايرة (Scrap & Re-calibrate)</span>
-                                </div>
-                                <div class="pflow-branch-reject-desc">
-                                    <ul>
-                                        <li>إذا كان الهالك ملوثا بالزيوت أو الأتربة: استبعاده تماما والتخلص منه
-                                            بيئيا.
-                                        </li>
-                                        <li>حظر إدخال الهالك الملوث للـ 2 كسارة نهائياً لمنع إفساد دفعات الخلط.</li>
-                                        <li>إذا تجاوز خطأ الميزان 0.1%: إيقاف الميزان ووضع علامة "خارج الخدمة" فورا.
-                                        </li>
-                                        <li>إعادة ضبط خلايا الحمل (Load Cells) واستدعاء جهة المعايرة المعتمدة.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                    <div class="mermaid">
+                        flowchart TD
 
-                <!-- SOP Details -->
-                <div class="sop-card" style="margin-bottom:0.85rem;">
-                    <div class="sop-card-header">
-                        <div class="sop-title">
-                            <span class="badge badge-sop">SOP-SC-01 & SOP-CA-01</span>
-                            <span>إجراءات فرز وتدوير كسر الرخام، والمعايرة الدورية لكافة الموازين بالمصنع
-                                [Proposed]</span>
-                        </div>
-                        <div class="sop-meta-pills">
-                            <span>المالك: مسؤول التدوير ومهندس المعايرة</span>
-                            <span>المشاركون: عمال الساحة، فني الأجهزة الدقيقة، محاسب التكاليف</span>
-                            <span>نقطة التسجيل: سجل التدوير اليومي وسجل شهادات معايرة الموازين</span>
-                        </div>
+                        START(["بداية: تجميع هالك النشر والقص<br>وحلول موعد المعايرة الدورية للموازين"])
+
+                        A["تجميع هالك كسر الألواح وفرزه حسب اللون"]
+                        B["فحص نقاء الهالك والتأكد من خلوه من الزيوت والأتربة<br>والمخلفات الخرسانية والمواد اللاصقة"]
+
+                        C["فحص الموازين باستخدام الأوزان المعيارية المعتمدة"]
+                        D["مقارنة قراءات الموازين مع حدود الخطأ المسموح"]
+
+                        G1{"هل الهالك نقي وقابل لإعادة التكسير؟"}
+                        G2{"هل خطأ الميزان ضمن حدود الدقة المسموحة<br>±0.1%؟"}
+
+                        P1["وزن الهالك النقي وتسجيل الكميات المستردة"]
+                        P2["إصدار إذن إضافة خامات نصف مصنعة"]
+                        P3["تغذية الهالك النقي إلى الكسارتين<br>بالمرحلة 2"]
+                        P4["احتساب الوفر المالي واسترداد التكلفة<br>وتسجيله في سجل المصنع المحاسبي"]
+
+                        P5["اعتماد الميزان وتثبيت ملصق المعايرة الأخضر الساري"]
+                        P6["السماح باستخدام الميزان في وزن الخامات<br>وتذاكر البسكول وأوامر الصب"]
+
+                        R1["استبعاد الهالك الملوث والتخلص منه بيئياً"]
+                        R2["حظر إدخال الهالك الملوث إلى الكسارتين<br>لمنع إفساد دفعات الخلط"]
+
+                        R3["إيقاف الميزان فوراً ووضع علامة<br>خارج الخدمة"]
+                        R4["إعادة ضبط خلايا الحمل Load Cells"]
+                        R5["استدعاء جهة المعايرة المعتمدة<br>وإعادة فحص الميزان"]
+
+                        NEXT(["نهاية: تسجيل كميات الهالك المسترد<br>وتحديث سجلات المعايرة"])
+
+                        START --> A --> B
+                        START --> C --> D
+
+                        B --> G1
+                        D --> G2
+
+                        G1 -->|نعم| P1 --> P2 --> P3 --> P4 --> NEXT
+                        G1 -->|لا| R1 --> R2 --> NEXT
+
+                        G2 -->|نعم| P5 --> P6 --> NEXT
+                        G2 -->|لا| R3 --> R4 --> R5 --> NEXT
+
+                        classDef terminal fill:#0f172a,stroke:#0f172a,color:#fff,stroke-width:2px;
+                        classDef step fill:#f8fafc,stroke:#64748b,color:#0f172a,stroke-width:1.5px;
+                        classDef io fill:#f1f5f9,stroke:#475569,color:#0f172a,stroke-width:1.5px;
+                        classDef gate fill:#fffbeb,stroke:#d97706,color:#78350f,stroke-width:2px;
+                        classDef reject fill:#fff1f2,stroke:#e11d48,color:#881337,stroke-width:1.5px;
+                        classDef done fill:#ecfdf5,stroke:#059669,color:#065f46,stroke-width:1.5px;
+
+                        class START,NEXT terminal;
+                        class A,B,C,D step;
+                        class G1,G2 gate;
+                        class P1,P2,P3,P4,P5,P6 done;
+                        class R1,R2,R3,R4,R5 reject;
                     </div>
-                    <div class="sop-body">
-                        <ol>
-                            <li>فرز كسر الرخام الناتج من المناشير والقص حسب اللون وخلوه التام من أي مخلفات خرسانية
-                                أو
-                                أتربة أو مواد لاصقة.</li>
-                            <li>وزن كميات الهالك المعاد تدويره وإصدار إذن إضافة خامات نصف مصنعة لخط التكسير (الـ 2
-                                كسارة
-                                بالمرحلة 2).</li>
-                            <li>معايرة ميزان البسكول أسبوعيا بالأوزان المعيارية المعتمدة (10 أطنان) وتوثيق أي انحراف
-                                في
-                                سجل المعايرة.</li>
-                            <li>معايرة موازين محطة الخلط والميكسر والـ 3 سايلوهات شهريا للتأكد من دقة وزن الأسمنت
-                                وكربونات الكالسيوم والحبيبات.</li>
-                            <li>المعايرة السنوية الإلزامية من قبل هيئة المواصفات والمقاييس المعتمدة وإصدار شهادات
-                                المعايرة الرسمية.</li>
-                        </ol>
+
+                    <div class="flowchart-legend">
+                        المصدر: وثيقة الوضع المستهدف To-Be v0.3 – العمليات المساندة (16.5 و16.6).<br>
+                        [PFC] = Pending Factory Confirmation (قيد تأكيد المصنع).<br>
+                        مؤشرات SUP-11 إلى SUP-15 مستهدفات مقترحة [Proposed] وليست معايير تشغيلية معتمدة.
                     </div>
                 </div>
 
@@ -7321,9 +8119,7 @@
                     <div style="border-right: 2px solid #cbd5e1; padding-right: 0.65rem;">
                         <strong style="color:var(--primary); font-size:0.82rem; display:block;">Terrazzo -
                             تيرازو</strong>
-                        <span style="font-size:0.7rem; color:var(--text-muted);">وثيقة الوضع المستهدف (To-Be
-                            Document) —
-                            إصدار v0.3</span>
+                        <span style="font-size:0.7rem; color:var(--text-muted);">To Be Document</span>
                     </div>
                 </div>
                 <div class="doc-meta-header">
@@ -7626,9 +8422,7 @@
                     <div style="border-right: 2px solid #cbd5e1; padding-right: 0.65rem;">
                         <strong style="color:var(--primary); font-size:0.82rem; display:block;">Terrazzo -
                             تيرازو</strong>
-                        <span style="font-size:0.7rem; color:var(--text-muted);">وثيقة الوضع المستهدف (To-Be
-                            Document) —
-                            إصدار v0.3</span>
+                        <span style="font-size:0.7rem; color:var(--text-muted);">To Be Document</span>
                     </div>
                 </div>
                 <div class="doc-meta-header">
@@ -7667,6 +8461,11 @@
                             <tr>
                                 <td><span class="badge badge-sop">GEN-01</span></td>
                                 <td>ضبط الوثائق والسجلات</td>
+                                <td>يمنع العمل بوصفات أو نماذج قديمة بعد أي تغيير تشغيلي</td>
+                                <td>إدارة الجودة</td>
+                                <td>مستمر + مراجعة سنوية</td>
+                            </tr>
+                            <tr>
                                 <td>يمنع العمل بوصفات أو نماذج قديمة بعد أي تغيير تشغيلي</td>
                                 <td>إدارة الجودة</td>
                                 <td>مستمر + مراجعة سنوية</td>
@@ -7821,9 +8620,7 @@
                     <div style="border-right: 2px solid #cbd5e1; padding-right: 0.65rem;">
                         <strong style="color:var(--primary); font-size:0.82rem; display:block;">Terrazzo -
                             تيرازو</strong>
-                        <span style="font-size:0.7rem; color:var(--text-muted);">وثيقة الوضع المستهدف (To-Be
-                            Document) —
-                            إصدار v0.3</span>
+                        <span style="font-size:0.7rem; color:var(--text-muted);">To Be Document</span>
                     </div>
                 </div>
                 <div class="doc-meta-header">
@@ -8025,9 +8822,7 @@
                     <div style="border-right: 2px solid #cbd5e1; padding-right: 0.65rem;">
                         <strong style="color:var(--primary); font-size:0.82rem; display:block;">Terrazzo -
                             تيرازو</strong>
-                        <span style="font-size:0.7rem; color:var(--text-muted);">وثيقة الوضع المستهدف (To-Be
-                            Document) —
-                            إصدار v0.3</span>
+                        <span style="font-size:0.7rem; color:var(--text-muted);">To Be Document</span>
                     </div>
                 </div>
                 <div class="doc-meta-header">
@@ -8311,9 +9106,7 @@
                     <div style="border-right: 2px solid #cbd5e1; padding-right: 0.65rem;">
                         <strong style="color:var(--primary); font-size:0.82rem; display:block;">Terrazzo -
                             تيرازو</strong>
-                        <span style="font-size:0.7rem; color:var(--text-muted);">وثيقة الوضع المستهدف (To-Be
-                            Document) —
-                            إصدار v0.3</span>
+                        <span style="font-size:0.7rem; color:var(--text-muted);">To Be Document</span>
                     </div>
                 </div>
                 <div class="doc-meta-header">
@@ -8474,9 +9267,7 @@
                     <div style="border-right: 2px solid #cbd5e1; padding-right: 0.65rem;">
                         <strong style="color:var(--primary); font-size:0.82rem; display:block;">Terrazzo -
                             تيرازو</strong>
-                        <span style="font-size:0.7rem; color:var(--text-muted);">وثيقة الوضع المستهدف (To-Be
-                            Document) —
-                            إصدار v0.3</span>
+                        <span style="font-size:0.7rem; color:var(--text-muted);">To Be Document</span>
                     </div>
                 </div>
                 <div class="doc-meta-header">
@@ -8726,6 +9517,10 @@
             }
 
             elements.forEach(function (el) {
+                if (el.closest && el.closest('#page-2') && el.tagName === 'TR') {
+                    el.style.display = "";
+                    return;
+                }
                 var text = el.textContent || el.innerText;
                 var show = false;
 
@@ -8755,16 +9550,361 @@
         }
 
         function scrollToTOC() {
-            var toc = document.getElementById('page-3');
+            var toc = document.getElementById('page-2');
             if (toc) {
                 toc.scrollIntoView({ behavior: 'smooth' });
             }
         }
 
-        /* ================= Automatic Content Scaling for Professional Printing ================= */
+        /* ================= Multi-Page A4 Print Pagination & SVG/Table Flow Engine ================= */
+        var __printPaginationState = null;
+
+        function computePageAvailableHeight(page) {
+            var pageStyle = window.getComputedStyle(page);
+            var padV = (parseFloat(pageStyle.paddingTop) || 0) + (parseFloat(pageStyle.paddingBottom) || 0);
+            var header = page.querySelector('.page-header');
+            var footer = page.querySelector('.page-footer');
+            var headerStyle = header ? window.getComputedStyle(header) : null;
+            var headerH = header ? header.offsetHeight + (parseFloat(headerStyle.marginBottom) || 0) : 0;
+            var footerH = footer ? footer.offsetHeight + 10 : 0;
+            return Math.floor(page.clientHeight - padV - headerH - footerH - 8);
+        }
+
+        function createContinuationPage(sourcePage) {
+            var clone = document.createElement('section');
+            clone.className = sourcePage.className;
+            clone.setAttribute('data-print-continuation', 'true');
+            clone.setAttribute('data-source-page-id', sourcePage.id || '');
+
+            var header = sourcePage.querySelector('.page-header');
+            var footer = sourcePage.querySelector('.page-footer');
+
+            if (header) clone.appendChild(header.cloneNode(true));
+            var main = document.createElement('main');
+            main.className = 'page-content';
+            clone.appendChild(main);
+            if (footer) clone.appendChild(footer.cloneNode(true));
+            return { page: clone, main: main };
+        }
+
+        function rewriteClonedSvgIds(svgEl, suffix) {
+            var origId = svgEl.getAttribute('id') || ('mmd-' + Math.random().toString(36).slice(2, 8));
+            svgEl.setAttribute('id', origId);
+            var newId = origId + suffix;
+            svgEl.setAttribute('id', newId);
+            var escaped = origId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            var idRegex = new RegExp(escaped, 'g');
+
+            svgEl.querySelectorAll('style').forEach(function (st) {
+                st.textContent = st.textContent.replace(idRegex, newId);
+            });
+            svgEl.querySelectorAll('[id]').forEach(function (el) {
+                el.setAttribute('id', el.getAttribute('id') + suffix);
+            });
+            ['marker-end', 'marker-start', 'marker-mid', 'href', 'xlink:href', 'clip-path', 'filter', 'fill', 'stroke', 'style'].forEach(function (attr) {
+                svgEl.querySelectorAll('*').forEach(function (el) {
+                    var val = el.getAttribute(attr);
+                    if (val && val.indexOf('#') > -1 && val.indexOf(origId) > -1) {
+                        el.setAttribute(attr, val.replace(idRegex, newId));
+                    }
+                });
+            });
+        }
+
+        function findSafeSvgSlices(svg, availW, singlePageSvgMaxH, fullPageSvgMaxH) {
+            var vb = svg.viewBox && svg.viewBox.baseVal;
+            if (!vb || !vb.width || !vb.height) return null;
+
+            var minReadableScale = 0.35;
+            var fitWScale = Math.min(1.0, availW / vb.width);
+            var singleScale = Math.min(fitWScale, singlePageSvgMaxH / vb.height);
+
+            if (singleScale >= minReadableScale) {
+                return [{ yStart: vb.y, yEnd: vb.y + vb.height, scale: singleScale }];
+            }
+
+            var fullPageScale = Math.min(fitWScale, fullPageSvgMaxH / vb.height);
+            if (fullPageScale >= minReadableScale) {
+                return [{ yStart: vb.y, yEnd: vb.y + vb.height, scale: fullPageScale, needsFreshPage: true }];
+            }
+
+            var svgRect = svg.getBoundingClientRect();
+            if (!svgRect.height) return [{ yStart: vb.y, yEnd: vb.y + vb.height, scale: fullPageScale }];
+            var scaleY = vb.height / svgRect.height;
+            var bands = [];
+            svg.querySelectorAll('.node, .edgeLabel, .cluster-label').forEach(function (el) {
+                var r = el.getBoundingClientRect();
+                if (r.width <= 0 || r.height <= 0) return;
+                bands.push([vb.y + (r.top - svgRect.top) * scaleY - 5, vb.y + (r.bottom - svgRect.top) * scaleY + 5]);
+            });
+            bands.sort(function (a, b) { return a[0] - b[0]; });
+            var merged = [];
+            for (var i = 0; i < bands.length; i++) {
+                if (!merged.length || bands[i][0] > merged[merged.length - 1][1]) merged.push([bands[i][0], bands[i][1]]);
+                else merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], bands[i][1]);
+            }
+            var gaps = [];
+            for (var g = 1; g < merged.length; g++) {
+                if (merged[g][0] > merged[g - 1][1]) gaps.push((merged[g - 1][1] + merged[g][0]) / 2);
+            }
+
+            var maxSliceVbH = Math.floor(fullPageSvgMaxH / minReadableScale);
+            var targetParts = Math.max(2, Math.ceil(vb.height / maxSliceVbH));
+            var idealStep = vb.height / targetParts;
+            var splitPoints = [vb.y];
+            var curStart = vb.y;
+
+            for (var p = 1; p < targetParts; p++) {
+                var targetY = vb.y + idealStep * p;
+                var maxAllowedY = curStart + maxSliceVbH;
+                var bestGap = null, bestDist = Infinity;
+                for (var gi = 0; gi < gaps.length; gi++) {
+                    var gy = gaps[gi];
+                    if (gy <= curStart + 80 || gy >= vb.y + vb.height - 80) continue;
+                    if (gy <= maxAllowedY && Math.abs(gy - targetY) < bestDist) {
+                        bestDist = Math.abs(gy - targetY);
+                        bestGap = gy;
+                    }
+                }
+                if (bestGap !== null) { splitPoints.push(bestGap); curStart = bestGap; }
+            }
+            splitPoints.push(vb.y + vb.height);
+
+            var slices = [];
+            for (var s = 0; s < splitPoints.length - 1; s++) {
+                var sliceH = splitPoints[s + 1] - splitPoints[s];
+                var targetMaxH = (s === 0) ? singlePageSvgMaxH : fullPageSvgMaxH;
+                slices.push({ yStart: splitPoints[s], yEnd: splitPoints[s + 1], scale: Math.min(fitWScale, targetMaxH / sliceH) });
+            }
+            return slices;
+        }
+
+        function splitMermaidCardsForPrint() {
+            Array.from(document.querySelectorAll('section.a4-page .mermaid-card')).forEach(function (card) {
+                var page = card.closest('section.a4-page');
+                var main = card.closest('.page-content');
+                var svg = card.querySelector('.mermaid svg');
+                if (!page || !main || !svg) return;
+
+                var availH = computePageAvailableHeight(page);
+                var cardStyle = window.getComputedStyle(card);
+                var availW = main.clientWidth - (parseFloat(cardStyle.paddingLeft) || 0) - (parseFloat(cardStyle.paddingRight) || 0) - 4;
+                if (availW < 200) availW = 680;
+
+                var topH = 0;
+                for (var ch = main.firstElementChild; ch && ch !== card; ch = ch.nextElementSibling) {
+                    var cs = window.getComputedStyle(ch);
+                    topH += ch.offsetHeight + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+                }
+                var cap = card.querySelector('.flowchart-caption');
+                var leg = card.querySelector('.flowchart-legend');
+                var cardExtrasH = (parseFloat(cardStyle.paddingTop) || 0) + (parseFloat(cardStyle.paddingBottom) || 0) +
+                    (cap ? cap.offsetHeight + 12 : 0) + (leg ? leg.offsetHeight + 8 : 0) + 16;
+
+                var singlePageSvgMaxH = Math.max(260, availH - topH - cardExtrasH);
+                var fullPageSvgMaxH = Math.max(400, availH - cardExtrasH);
+
+                svg.style.maxHeight = 'none';
+                svg.style.width = '';
+                svg.style.height = '';
+
+                var slices = findSafeSvgSlices(svg, availW, singlePageSvgMaxH, fullPageSvgMaxH);
+                if (!slices || !slices.length) return;
+
+                var vb = svg.viewBox.baseVal;
+                if (slices.length === 1) {
+                    var sl = slices[0];
+                    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                    svg.style.width = Math.floor(vb.width * sl.scale) + 'px';
+                    svg.style.height = Math.floor(vb.height * sl.scale) + 'px';
+                    svg.style.maxWidth = '100%';
+                    svg.style.maxHeight = 'none';
+                    return;
+                }
+
+                var legClone = leg ? leg.cloneNode(true) : null;
+                if (leg) leg.parentNode.removeChild(leg);
+
+                var insertAfterNode = card;
+                slices.forEach(function (slice, idx) {
+                    var sliceH = slice.yEnd - slice.yStart;
+                    var rW = Math.floor(vb.width * slice.scale);
+                    var rH = Math.floor(sliceH * slice.scale);
+
+                    if (idx === 0) {
+                        svg.setAttribute('viewBox', vb.x + ' ' + slice.yStart + ' ' + vb.width + ' ' + sliceH);
+                        svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                        svg.style.width = rW + 'px';
+                        svg.style.height = rH + 'px';
+                        svg.style.maxWidth = '100%';
+                        svg.style.maxHeight = 'none';
+                    } else {
+                        var sliceCard = document.createElement('div');
+                        sliceCard.className = card.className;
+                        sliceCard.setAttribute('data-print-svg-slice', 'true');
+                        var mDiv = document.createElement('div');
+                        mDiv.className = 'mermaid';
+                        var clonedSvg = svg.cloneNode(true);
+                        rewriteClonedSvgIds(clonedSvg, '_slice_' + idx);
+                        clonedSvg.setAttribute('viewBox', vb.x + ' ' + slice.yStart + ' ' + vb.width + ' ' + sliceH);
+                        clonedSvg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                        clonedSvg.style.width = rW + 'px';
+                        clonedSvg.style.height = rH + 'px';
+                        clonedSvg.style.maxWidth = '100%';
+                        clonedSvg.style.maxHeight = 'none';
+                        mDiv.appendChild(clonedSvg);
+                        sliceCard.appendChild(mDiv);
+                        if (idx === slices.length - 1 && legClone) sliceCard.appendChild(legClone);
+                        insertAfterNode.parentNode.insertBefore(sliceCard, insertAfterNode.nextSibling);
+                        insertAfterNode = sliceCard;
+                    }
+                });
+            });
+        }
+
+        function splitOverflowingPage(sourcePage) {
+            if (sourcePage.classList.contains('cover-page')) return;
+            var main = sourcePage.querySelector('.page-content');
+            if (!main) return;
+
+            var availH = computePageAvailableHeight(sourcePage);
+            if (main.scrollHeight <= availH) return;
+
+            var curPage = sourcePage;
+            var curMain = main;
+            var curAvail = availH;
+            var queue = Array.from(curMain.children);
+            curMain.innerHTML = '';
+
+            function appendNewPage() {
+                var created = createContinuationPage(sourcePage);
+                curPage.parentNode.insertBefore(created.page, curPage.nextSibling);
+                curPage = created.page;
+                curMain = created.main;
+                curAvail = computePageAvailableHeight(curPage);
+            }
+
+            var idx = 0;
+            while (idx < queue.length) {
+                var block = queue[idx];
+                var nextBlock = idx + 1 < queue.length ? queue[idx + 1] : null;
+                var isHeading = block.matches('h2.section-title, h3.subsection-title');
+
+                curMain.appendChild(block);
+
+                if (curMain.scrollHeight <= curAvail) {
+                    if (isHeading && nextBlock) {
+                        var nextIsTable = nextBlock.matches('.data-table-wrapper') && nextBlock.querySelector('tbody tr');
+                        if (!nextIsTable) {
+                            curMain.appendChild(nextBlock);
+                            var fitsPair = curMain.scrollHeight <= curAvail;
+                            curMain.removeChild(nextBlock);
+                            if (!fitsPair && curMain.children.length > 1) {
+                                curMain.removeChild(block);
+                                appendNewPage();
+                                continue;
+                            }
+                        } else {
+                            var tbl = nextBlock.querySelector('table');
+                            var rows = Array.from(tbl.querySelectorAll('tbody tr'));
+                            if (rows.length > 0) {
+                                var testWrap = nextBlock.cloneNode(false);
+                                var testTbl = tbl.cloneNode(false);
+                                var thead = tbl.querySelector('thead');
+                                if (thead) testTbl.appendChild(thead.cloneNode(true));
+                                var testBody = document.createElement('tbody');
+                                for (var r = 0; r < Math.min(2, rows.length); r++) testBody.appendChild(rows[r].cloneNode(true));
+                                testTbl.appendChild(testBody);
+                                testWrap.appendChild(testTbl);
+                                curMain.appendChild(testWrap);
+                                var fitsHeaderRows = curMain.scrollHeight <= curAvail;
+                                curMain.removeChild(testWrap);
+                                if (!fitsHeaderRows && curMain.children.length > 1) {
+                                    curMain.removeChild(block);
+                                    appendNewPage();
+                                    continue;
+                                }
+                            }
+                        }
+                    }
+                    idx++;
+                    continue;
+                }
+
+                curMain.removeChild(block);
+
+                var table = block.matches('.data-table-wrapper') ? block.querySelector('table') : null;
+                var tbody = table ? table.querySelector('tbody') : null;
+                var rows = tbody ? Array.from(tbody.querySelectorAll('tr')) : [];
+
+                if (table && tbody && rows.length > 1) {
+                    var thead = table.querySelector('thead');
+                    var prefixWrap = block.cloneNode(false);
+                    var prefixTable = table.cloneNode(false);
+                    if (thead) prefixTable.appendChild(thead.cloneNode(true));
+                    var prefixBody = document.createElement('tbody');
+                    prefixTable.appendChild(prefixBody);
+                    prefixWrap.appendChild(prefixTable);
+                    curMain.appendChild(prefixWrap);
+
+                    var fitCount = 0;
+                    for (var ri = 0; ri < rows.length; ri++) {
+                        prefixBody.appendChild(rows[ri]);
+                        if (curMain.scrollHeight <= curAvail) fitCount++;
+                        else { prefixBody.removeChild(rows[ri]); break; }
+                    }
+
+                    if (fitCount === 0 || (fitCount === 1 && rows.length > 2 && curMain.children.length > 1)) {
+                        while (prefixBody.firstChild) prefixBody.removeChild(prefixBody.firstChild);
+                        curMain.removeChild(prefixWrap);
+                        rows.forEach(function (tr) { tbody.appendChild(tr); });
+                        if (curMain.children.length > 0) { appendNewPage(); continue; }
+                        else { curMain.appendChild(block); idx++; continue; }
+                    } else if (fitCount < rows.length) {
+                        var remWrap = block.cloneNode(false);
+                        var remTable = table.cloneNode(false);
+                        if (thead) remTable.appendChild(thead.cloneNode(true));
+                        var remBody = document.createElement('tbody');
+                        for (var rj = fitCount; rj < rows.length; rj++) remBody.appendChild(rows[rj]);
+                        remTable.appendChild(remBody);
+                        remWrap.appendChild(remTable);
+                        queue.splice(idx, 1, remWrap);
+                        appendNewPage();
+                        continue;
+                    } else {
+                        idx++;
+                        continue;
+                    }
+                }
+
+                if (curMain.children.length > 0) { appendNewPage(); continue; }
+                else { curMain.appendChild(block); idx++; }
+            }
+        }
+
+        function updateAllFooterPageNumbers() {
+            var allPages = Array.from(document.querySelectorAll('section.a4-page'));
+            var total = allPages.length;
+            allPages.forEach(function (page, idx) {
+                var num = idx + 1;
+                var footer = page.querySelector('.page-footer');
+                if (!footer) return;
+                var spans = footer.querySelectorAll('span');
+                if (!spans.length) return;
+                var lastSpan = spans[spans.length - 1];
+                var padded = num < 10 ? '0' + num : String(num);
+                var hasEndNote = (lastSpan.textContent || '').indexOf('نهاية الوثيقة') > -1 && num === total;
+                lastSpan.textContent = 'الصفحة ' + padded + ' من ' + total + (hasEndNote ? ' (نهاية الوثيقة)' : '');
+            });
+        }
+
         function preparePrintScaling() {
-            // Ensure any stray elements between page-content and page-footer are cleanly enclosed
-            document.querySelectorAll('.a4-page').forEach(function (page) {
+            var wrapper = document.querySelector('.doc-wrapper');
+            if (!wrapper) return;
+            if (__printPaginationState) restorePrintScaling();
+            __printPaginationState = { originalHtml: wrapper.innerHTML };
+
+            document.querySelectorAll('section.a4-page').forEach(function (page) {
                 var main = page.querySelector('.page-content');
                 var footer = page.querySelector('.page-footer');
                 if (main && footer) {
@@ -8777,132 +9917,17 @@
                 }
             });
 
-            var pages = document.querySelectorAll('.a4-page');
-            pages.forEach(function (p) {
-                if (p.classList.contains('cover-page')) return;
-                var content = p.querySelector('.page-content');
-                if (!content) return;
-
-                // Reset before measuring
-                content.style.transform = '';
-                content.style.transformOrigin = '';
-                content.style.width = '';
-
-                var pageInnerHeight = p.clientHeight;
-                var header = p.querySelector('.page-header');
-                var footer = p.querySelector('.page-footer');
-                var headerHeight = header ? header.offsetHeight : 0;
-                var footerHeight = footer ? footer.offsetHeight : 0;
-
-                var headerStyle = header ? window.getComputedStyle(header) : null;
-                var footerStyle = footer ? window.getComputedStyle(footer) : null;
-                var headerMargin = headerStyle ? (parseFloat(headerStyle.marginBottom) || 0) : 0;
-                var footerMargin = footerStyle ? (parseFloat(footerStyle.marginTop) || 0) + (parseFloat(footerStyle.paddingTop) || 0) : 0;
-
-                var availableHeight = pageInnerHeight - headerHeight - footerHeight - headerMargin - footerMargin;
-                if (content.clientHeight > 0 && content.clientHeight < availableHeight) {
-                    availableHeight = content.clientHeight;
-                }
-
-                var scrollH = content.scrollHeight;
-
-                if (scrollH > availableHeight + 1) {
-                    var factor = Math.min(1, (availableHeight - 2) / scrollH);
-                    content.style.transformOrigin = 'top right';
-                    content.style.transform = 'scale(' + factor + ')';
-                    content.style.width = 'calc(100% / ' + factor + ')';
-                    content.setAttribute('data-print-scaled', 'true');
-                }
-            });
+            splitMermaidCardsForPrint();
+            Array.from(document.querySelectorAll('section.a4-page')).forEach(splitOverflowingPage);
+            updateAllFooterPageNumbers();
         }
 
         function restorePrintScaling() {
-            var scaledElements = document.querySelectorAll('.page-content[data-print-scaled="true"]');
-            scaledElements.forEach(function (content) {
-                content.style.transform = '';
-                content.style.transformOrigin = '';
-                content.style.width = '';
-                content.removeAttribute('data-print-scaled');
-            });
-        }
-
-        // Browser Print hooks (triggered by Ctrl+P, browser print menu, or print preview)
-        window.addEventListener('beforeprint', preparePrintScaling);
-        window.addEventListener('afterprint', restorePrintScaling);
-
-        // Interactive Toolbar Print action
-        window.printDocument = function () {
-            preparePrintScaling();
-            requestAnimationFrame(function () {
-                setTimeout(function () {
-                    window.print();
-                }, 50);
-            });
-        };
-
-        /* ================= Automatic Content Scaling for Professional Printing ================= */
-        function preparePrintScaling() {
-            // Ensure any stray elements between page-content and page-footer are cleanly enclosed
-            document.querySelectorAll('.a4-page').forEach(function (page) {
-                var main = page.querySelector('.page-content');
-                var footer = page.querySelector('.page-footer');
-                if (main && footer) {
-                    var sibling = main.nextElementSibling;
-                    while (sibling && sibling !== footer) {
-                        var next = sibling.nextElementSibling;
-                        main.appendChild(sibling);
-                        sibling = next;
-                    }
-                }
-            });
-
-            var pages = document.querySelectorAll('.a4-page');
-            pages.forEach(function (p) {
-                if (p.classList.contains('cover-page')) return;
-                var content = p.querySelector('.page-content');
-                if (!content) return;
-
-                // Reset before measuring
-                content.style.transform = '';
-                content.style.transformOrigin = '';
-                content.style.width = '';
-
-                var pageInnerHeight = p.clientHeight;
-                var header = p.querySelector('.page-header');
-                var footer = p.querySelector('.page-footer');
-                var headerHeight = header ? header.offsetHeight : 0;
-                var footerHeight = footer ? footer.offsetHeight : 0;
-
-                var headerStyle = header ? window.getComputedStyle(header) : null;
-                var footerStyle = footer ? window.getComputedStyle(footer) : null;
-                var headerMargin = headerStyle ? (parseFloat(headerStyle.marginBottom) || 0) : 0;
-                var footerMargin = footerStyle ? (parseFloat(footerStyle.marginTop) || 0) + (parseFloat(footerStyle.paddingTop) || 0) : 0;
-
-                var availableHeight = pageInnerHeight - headerHeight - footerHeight - headerMargin - footerMargin;
-                if (content.clientHeight > 0 && content.clientHeight < availableHeight) {
-                    availableHeight = content.clientHeight;
-                }
-
-                var scrollH = content.scrollHeight;
-
-                if (scrollH > availableHeight + 1) {
-                    var factor = Math.min(1, (availableHeight - 2) / scrollH);
-                    content.style.transformOrigin = 'top right';
-                    content.style.transform = 'scale(' + factor + ')';
-                    content.style.width = 'calc(100% / ' + factor + ')';
-                    content.setAttribute('data-print-scaled', 'true');
-                }
-            });
-        }
-
-        function restorePrintScaling() {
-            var scaledElements = document.querySelectorAll('.page-content[data-print-scaled="true"]');
-            scaledElements.forEach(function (content) {
-                content.style.transform = '';
-                content.style.transformOrigin = '';
-                content.style.width = '';
-                content.removeAttribute('data-print-scaled');
-            });
+            var wrapper = document.querySelector('.doc-wrapper');
+            if (wrapper && __printPaginationState && __printPaginationState.originalHtml) {
+                wrapper.innerHTML = __printPaginationState.originalHtml;
+            }
+            __printPaginationState = null;
         }
 
         // Browser Print hooks (triggered by Ctrl+P, browser print menu, or print preview)
