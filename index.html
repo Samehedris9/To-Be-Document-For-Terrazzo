@@ -1308,9 +1308,6 @@
             <button class="btn btn-outline" onclick="scrollToTOC()">
                 📋 جدول المحتويات
             </button>
-            <button class="btn btn-primary" onclick="printDocument()">
-                🖨️ طباعة / تصدير PDF
-            </button>
         </div>
     </header>
 
@@ -1465,7 +1462,7 @@
                         <div class="shift-from">وزن تقديري بالجونيات</div>
                         <div class="shift-arrow">⬇</div>
                         <div class="shift-to">وزن فعلي موثق</div>
-                        <div class="shift-desc">ميزان بسكول وأرضي وميكسر يغلقان ISS-001 و ISS-002</div>
+                        <div class="shift-desc">لوزن بالكونتينر ويأخذ لوت نمبر</div>
                     </div>
                     <div class="shift-card">
                         <div class="shift-card-title">2. التسجيل اللحظي</div>
@@ -1589,7 +1586,7 @@
                                 <td><strong>12</strong></td>
                                 <td><a href="#page-30" class="toc-link">12. المرحلة 6: الفك والمعالجة (Demoulding &
                                         Curing)</a></td>
-                                <td>SOP-CU-01، الرش المائي 14 يوما، اختبار الصلادة 35 MPa ومؤشرات S6</td>
+                                <td>SOP-CU-01، المعالجة 14 يوما، اختبار الصلادة 35 MPa ومؤشرات S6</td>
                                 <td style="text-align:center;"><span class="toc-page-pill">30</span></td>
                             </tr>
                             <tr class="toc-row" onclick="scrollToPage('page-33')">
@@ -2312,10 +2309,10 @@
                         flowchart TD
                         A["وصول شاحنة المورد إلى بوابة المصنع"] --> B{"هل يوجد أمر شراء PO مفتوح ومعتمد؟"}
                         B -- "لا" --> R1["رفض الدخول وإبلاغ المشتريات"]
-                        B -- "نعم" --> C["وزن الشاحنة محملة على البسكول + إصدار تذكرة وزن 1"]
-                        C --> D["سحب عينة للفحص المخبري (التدرج المنخلي / الرطوبة / المواصفة)"]
+                        B -- "نعم" --> C["سحب عينة للفحص المخبري (التدرج المنخلي / الرطوبة / المواصفة)"]
+                        C --> D["وزن الشاحنة محملة على البسكول + إصدار تذكرة وزن 1"]
                         D --> E{"هل نتيجة الفحص مطابقة للمواصفة؟"}
-                        E -- "لا" --> R2["عزل الشحنة / فتح NCR وإعادة للمورد أو رفض"]
+                        E -- "لا" --> R2["عزل الشحنة / فتح NCR وإبلاغ المشتريات"]
                         E -- "نعم" --> F["تفريغ الخامة في السايلو المعتمد (1-3) أو المستودع"]
                         F --> G["إعادة وزن الشاحنة فارغة + حساب الصافي + إصدار GRN برقم Lot ID"]
 
@@ -2384,7 +2381,7 @@
                         E --> F["فرز الحبيبات على المناخل إلى الفئات G1-G5"]
                         F --> G["تعبئة كل فئة في جونية مستقلة مكودة ووزنها"]
                         G --> H[/"طباعة ملصق الدفعة (الفئة، اللون، الوزن، التاريخ)"/]
-                        H --> I["سحب عينة (1 كجم لكل دفعة) وتحليل منخلي وفحص النظافة"]
+                        H --> I["سحب عينة (3 كجم لكل دفعة) وتحليل منخلي وفحص النظافة"]
                         I --> G2{"هل التدرج الحبيبي مطابق لمواصفة الخلطة؟"}
 
                         G2 -- "لا" --> R2["إعادة الفرز أو تعديل الفئة وإعادة الخشن للتكسير وضبط الخلوص"]
@@ -2552,7 +2549,7 @@
                         E --> F["صب الدفعة الأولى (لا حياً) وتشغيل هزازات إنقاذية"]
                         F --> G["صب الدفعة الثانية (لا طباً) ضمن المهلة المحددة [PFC]"]
                         G --> H["تسوية السطح العلوي ميكانيكياً"]
-                        H --> I["فحص الصب: اكتمال أركانه وعدم وجود فواصل باردة"]
+                        H --> I["فحص الصب: اكتمال أركانه وعدم وجود فواصل "]
                         I --> G2{"هل اكتمل الصب بشكل صحيح؟"}
 
                         G2 -- "لا" --> R2["وسم البلوك ببطاقة حمراء (موقوف للجودة Hold QC)"]
@@ -2632,8 +2629,8 @@
                         G1 -- "نعم" --> C["إدخال القالب وإغلاق الغرفة"]
                         C --> D["تشغيل مضخات التفريغ وسحب الهواء تدريجياً"]
                         D --> E["تشغيل الاهتزاز والدوران بالتزامن حسب أطوار الدورة"]
-                        E --> F["تطبيق الكبس الهيدروليكي ([PFC])"]
-                        F --> G["مراقبة الضغط والتفريغ وزمن الدورة"]
+
+                        F --> G["مراقبة والتفريغ وزمن الدورة"]
                         G --> G2{"هل تحققت معاملات التشغيل؟ (هدف 100 mbar [PFC])"}
 
                         G2 -- "لا" --> R2["إيقاف الدورة وإطلاق إنذار وفتح طلب صيانة عاجل"]
@@ -2645,8 +2642,8 @@
                         G3 -- "لا" --> R4["وسم البلوك بعلامة حمراء (معيب مسامياً) وفتح NCR واختبار كثافة"]
                         R4 --> END_REJ(["نهاية: بلوك موقوف"])
 
-                        G2 -- "نعم" --> H["تحرير الضغط والتفريغ تدريجياً"]
-                        H --> I[/"توثيق قيم التفريغ والاهتزاز والضغط على بطاقة البلوك"/]
+                        G2 -- "نعم" --> H["تحرير والتفريغ تدريجياً"]
+                        H --> I[/"توثيق قيم التفريغ والاهتزاز على بطاقة البلوك"/]
                         I --> J["نقل القالب إلى ساحة المعالجة الأولية (24 ساعة)"]
                         J --> END_OK(["نهاية: بلوك مفرغ الهواء"])
 
@@ -2713,9 +2710,8 @@
                         B --> C[/"تسجيل حالة البلوك"/]
                         C --> D["نقل البلوك إلى موقع مرقم في ساحة المعالجة"]
                         D --> E["بدء برنامج المعالجة الرطبة"]
-                        E --> F["رش مائي دوري طوال فترة المعالجة"]
-                        F --> G["اكتمال الحد الأدنى للمعالجة (14 يوماً [PFC])"]
-                        G --> H["اختبارات الجودة (مطرقة + مكعبات الضغط)"]
+                        E --> G["اكتمال الحد الأدنى للمعالجة (14 يوماً [PFC])"]
+                        G --> H["اختبارات الجودة )"]
                         H --> G1{"هل يحقق البلوك معايير الجودة؟ (≥ 35 MPa [PFC])"}
 
                         G1 -- "نعم" --> I["اعتماد مهندس الجودة"]
@@ -3098,7 +3094,7 @@
                         START(["بداية: وصول شاحنة المورد"])
                         A["أمر شراء PO معتمد والتحقق من رقمه"]
                         B["وزن أول: الشاحنة محملة تذكرة وزن"]
-                        C["سحب عينة ممثلة: كسر الرخام 1 كجم لكل شاحنة - الأسمنت من كل تشغيلة"]
+                        C["سحب عينة ممثلة: كسر الرخام 3 كجم لكل شاحنة - الأسمنت من كل تشغيلة"]
                         D["الفحص المعملي Laboratory Inspection: تحليل منخلي، رطوبة، نقاء الأسمنت"]
                         E["مقارنة النتائج بالمواصفات ومعايير القبول المعتمدة"]
                         G1{"هل الخامة مقبولة؟"}
@@ -3339,7 +3335,7 @@
                                 بوابة المصنع.</li>
                             <li>وزن الشاحنة محملة على ميزان البسكول وإصدار تذكرة وزن أولى موثقة بالوقت والتاريخ ورقم
                                 اللوحة.</li>
-                            <li>سحب عينة عشوائية ممثلة: 1 كجم لكل شاحنة كسر رخام، وعينة من كل تشغيلة أسمنت مع توثيق رقم
+                            <li>سحب عينة عشوائية ممثلة: 3 كجم لكل شاحنة كسر رخام، وعينة من كل تشغيلة أسمنت مع توثيق رقم
                                 دفعة المورد.</li>
                             <li>إجراء اختبار التدرج المنخلي ونسبة الرطوبة، ولا يتم التفريغ إلا بعد توقيع فني المختبر على
                                 إذن الفحص.</li>
@@ -3398,7 +3394,7 @@
                             <tr>
                                 <td><strong>S1-05</strong></td>
                                 <td>دقة مطابقة رصيد المخزن الفعلي للدفاتري والسايلوهات (Inventory Accuracy)</td>
-                                <td><strong>&ge; 99.5%</strong></td>
+                                <td><strong>&ge; 90%</strong></td>
                                 <td>شهرياً</td>
                                 <td>إدارة المخازن والحسابات</td>
                                 <td><span class="badge badge-proposed">[Proposed]</span></td>
@@ -3536,7 +3532,7 @@
                         P2_F["فرز الحبيبات على المناخل إلى الفئات G1-G5"]
                         P2_G["تعبئة كل فئة في جونية مستقلة مكودة ووزنها"]
                         P2_H["طباعة ملصق الدفعة: الفئة، اللون، الوزن، التاريخ"]
-                        P2_I["سحب عينة 1 كجم لكل دفعة وتحليل منخلي وفحص النظافة"]
+                        P2_I["سحب عينة 3 كجم لكل دفعة وتحليل منخلي وفحص النظافة"]
                         P2_G2{"هل التدرج الحبيبي مطابق لمواصفة الخلطة؟"}
 
                         P2_R2["إعادة الفرز أو تعديل الفئة وإعادة الخشن للتكسير وضبط الخلوص"]
@@ -3705,7 +3701,7 @@
                                 لمنع تلوث الألوان وتوقيع قائمة فحص التغيير.</li>
                             <li>صرف كسر الرخام الخام بالوزن الفعلي بمسح ملصق الدفعة وتغذية الـ 2 كسارة، مع ضبط فتحات
                                 التغذية ومناخل الفرز وسرعة التشغيل.</li>
-                            <li>سحب عينة دورية (1 كجم لكل دفعة) لإجراء التحليل المنخلي والتأكد من بقاء الحبيبات الناتجة
+                            <li>سحب عينة دورية (3 كجم لكل دفعة) لإجراء التحليل المنخلي والتأكد من بقاء الحبيبات الناتجة
                                 من الكسارتين ضمن الحدود المسموحة.</li>
                             <li>تعبئة كل فئة ناتجة في جونية مستقلة وتثبيت ملصق تفصيلي (الفئة الحجمية، اللون، الوزن
                                 الصافي، تاريخ التشغيل، كود الكسارة).</li>
@@ -4224,7 +4220,7 @@
                         D["توليد رقم البلوك Block ID وتثبيت بطاقة التتبع"]
                         E["توثيق رقم القالب ورقم البلوك"]
                         F["صب الدفعة الأولى 5 طن وتشغيل هزازات القاعدة"]
-                        NEXT["استكمال الصب والفاكيوم والضغط - يتبع في الجزء 2"]
+                        NEXT["استكمال الصب والفاكيوم - يتبع في الجزء 2"]
 
                         START --> A
                         A --> B
@@ -4305,7 +4301,7 @@
                         flowchart TD
                         P2_G["صب الدفعة الثانية 5 طن ضمن المهلة القصوى PFC"]
                         P2_H["تسوية السطح العلوي ميكانيكياً"]
-                        P2_I["فحص الصب: اكتمال الدفعتين وعدم وجود فواصل باردة"]
+                        P2_I["فحص الصب: اكتمال الدفعتين وعدم وجود فواصل "]
                         P2_G2{"هل اكتمل الصب بشكل صحيح؟"}
 
                         P2_R2["وسم البلوك ببطاقة صفراء - موقوف للجودة Hold QC"]
@@ -4697,7 +4693,7 @@
                     </div>
                     <div class="mermaid">flowchart TD
                         P2_F["تطبيق الكبس الهيدروليكي - وارد في To-Be فقط PFC"]
-                        P2_G["مراقبة الضغط والتفريغ وزمن الدورة"]
+                        P2_G["مراقبة والتفريغ وزمن الدورة"]
                         P2_G2{"هل تحققت معاملات التشغيل؟ هدف 100 mbar PFC"}
 
                         P2_R2["إيقاف الدورة وإطلاق إنذار وفتح طلب صيانة عاجل"]
@@ -4706,8 +4702,8 @@
                         P2_R4["وسم البلوك بعلامة حمراء - معيب مساميا - وفتح NCR واختبار كثافة"]
                         END_REJ(["نهاية: بلوك موقوف"])
 
-                        P2_H["تحرير الضغط والتفريغ تدريجيا"]
-                        P2_I[/"توثيق قيم التفريغ والاهتزاز والضغط على بطاقة البلوك"/]
+                        P2_H["تحرير والتفريغ تدريجيا"]
+                        P2_I[/"توثيق قيم التفريغ والاهتزاز على بطاقة البلوك"/]
                         P2_J["نقل القالب إلى ساحة المعالجة الأولية 24 ساعة"]
                         END_OK(["نهاية: بلوك مفرغ الهواء"])
 
@@ -4864,13 +4860,13 @@
                         <ol>
                             <li>فحص موانع التسرب المطاطية المحيطة بغرفة الفاكيوم ونظافة مجرى القالب قبل إدخال القالب
                                 وإغلاق الغرفة.</li>
-                            <li>تشغيل دورة الفاكيوم الآلية وفق المنحنى المبرمج: خفض الضغط إلى 100 mbar مع اهتزاز متزامن
+                            <li>تشغيل دورة الفاكيوم الآلية وفق المنحنى المبرمج: خفض إلى 100 mbar مع اهتزاز متزامن
                                 لطرد الهواء.</li>
                             <li>تطبيق شوط الكبس الهيدروليكي العلوي لدمك الحبيبات وضمان التلامس الوثيق بين كسر الرخام
                                 والخلطة الرابطة.</li>
-                            <li>مراقبة ثبات مؤشرات الضغط والتفريغ طوال مدة الدورة (8–12 دقيقة) وتوثيق أي تذبذب غير
+                            <li>مراقبة ثبات مؤشرات التفريغ طوال مدة الدورة (8–12 دقيقة) وتوثيق أي تذبذب غير
                                 طبيعي.</li>
-                            <li>تحرير الضغط الهيدروليكي والتفريغ تدريجيا، وسحب القالب، وتوقيع مشغل الفاكيوم على بطاقة
+                            <li>تحرير الهيدروليكي والتفريغ تدريجيا، وسحب القالب، وتوقيع مشغل الفاكيوم على بطاقة
                                 البلوك.</li>
                         </ol>
                     </div>
@@ -4981,7 +4977,7 @@
 
                         <div>
                             <strong style="color:var(--primary); display:block;">المدخلات (Inputs):</strong>
-                            قالب بلوك متصلب أوليا + برنامج رش مائي
+                            قالب بلوك متصلب أوليا
                         </div>
 
                         <div>
@@ -5013,7 +5009,6 @@
                         C["تسجيل حالة البلوك"]
                         D["نقل البلوك إلى موقع مرقم في ساحة المعالجة"]
                         E["بدء برنامج المعالجة الرطبة"]
-                        F["رش مائي دوري طوال فترة المعالجة"]
                         NEXT["استكمال اختبارات الجودة وإفراج النشر - يتبع في الجزء 2"]
 
                         START --> A
@@ -5021,8 +5016,7 @@
                         B --> C
                         C --> D
                         D --> E
-                        E --> F
-                        F --> NEXT
+                        E --> NEXT
 
                         classDef terminal fill:#0f172a,stroke:#0f172a,stroke-width:2px,color:#ffffff,font-weight:bold
                         classDef step fill:#f8fafc,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
@@ -5033,7 +5027,7 @@
 
                         class START terminal
                         class C io
-                        class A,B,D,E,F step
+                        class A,B,D,E step
                         class NEXT done
                     </div>
 
@@ -5084,7 +5078,7 @@
                     </div>
                     <div class="mermaid">flowchart TD
                         P2_G["اكتمال الحد الأدنى للمعالجة 14 يوما PFC"]
-                        P2_H["اختبارات الجودة - مطرقة شميدت + مكعبات الضغط"]
+                        P2_H["اختبارات الجود مكعبات "]
                         P2_G2{"هل يحقق البلوك معايير الجودة؟ 35 MPa PFC"}
 
                         P2_R2["تمديد المعالجة الرطبة 7 أيام إضافية"]
@@ -5240,7 +5234,7 @@
                     <div class="sop-card-header">
                         <div class="sop-title">
                             <span class="badge badge-sop">SOP-CU-01</span>
-                            <span>إجراء فك القالب، الرش المائي، وفحص صلادة البلوك [Proposed]</span>
+                            <span>إجراء فك القالب، المعالجة، وفحص صلادة البلوك [Proposed]</span>
                         </div>
                         <div class="sop-meta-pills">
                             <span>المالك: مشرف المعالجة</span>
@@ -5254,10 +5248,8 @@
                                 الحواف.</li>
                             <li>نقل البلوك بواسطة ونش الساحة إلى الموقع المخصص والمكود بنظام الإحداثيات (Row / Bay /
                                 Tier).</li>
-                            <li>تنفيذ جدول الرش المائي اليومي صباحاً ومساءً وتغطية البلوكات بالخيش الرطب للحفاظ على
-                                رطوبة التفاعل.</li>
                             <li>في اليوم الرابع عشر: إجراء اختبار الصلادة بالمطرقة الارتدادية (Schmidt Hammer) واختبار
-                                عينات الضغط المرافقة.</li>
+                                عينات المرافقة.</li>
                             <li>لا يجوز بأي حال من الأحوال رفع البلوك إلى عربة المنشار إلا بموجب إذن إفراج رسمي موقع من
                                 مهندس الجودة.</li>
                         </ol>
@@ -5288,7 +5280,7 @@
                             </tr>
                             <tr>
                                 <td><strong>S6-02</strong></td>
-                                <td>مقاومة الضغط المحققة عند الإفراج (Compressive Strength MPa)</td>
+                                <td>مقاومة المحققة عند الإفراج (Compressive Strength MPa)</td>
                                 <td><strong>&ge; 35 ميجاباسكال</strong></td>
                                 <td>لكل بلوك</td>
                                 <td>فني مختبر الجودة</td>
@@ -5303,17 +5295,9 @@
                                 <td><span class="badge badge-proposed">[Proposed]</span></td>
                             </tr>
                             <tr>
-                                <td><strong>S6-04</strong></td>
-                                <td>الالتزام بجدول الرش المائي اليومي (Water Spray Adherence)</td>
-                                <td><strong>100%</strong></td>
-                                <td>يومياً</td>
-                                <td>فريق ساحة المعالجة</td>
-                                <td><span class="badge badge-proposed">[Proposed]</span></td>
-                            </tr>
-                            <tr>
                                 <td><strong>S6-05</strong></td>
                                 <td>دقة مواقع تخزين البلوكات بالساحة (Yard Location Accuracy)</td>
-                                <td><strong>&ge; 99.5%</strong></td>
+                                <td><strong>&ge; 90%</strong></td>
                                 <td>أسبوعياً</td>
                                 <td>أمين مخزن البلوكات</td>
                                 <td><span class="badge badge-proposed">[Proposed]</span></td>
@@ -6094,7 +6078,7 @@
                             <tr>
                                 <td><strong>S8-01</strong></td>
                                 <td>درجة لمعان سطح اللوح المحققة (Surface Gloss Units)</td>
-                                <td><strong>&ge; 85 GU (للمع)</strong></td>
+                                <td><strong>50 : 60 %</strong></td>
                                 <td>لكل لوح منتج</td>
                                 <td>فني مختبر الجودة</td>
                                 <td><span class="badge badge-proposed">[Proposed]</span></td>
@@ -6730,7 +6714,7 @@
                                 والمنتج التام.</li>
                             <li>إجراء جرد دوري مستمر (Cycle Counting) شهرياً للتحقق من مطابقة الأرصدة الفعلية
                                 للسجلات
-                                بنسبة لا تقل عن 99.5%.</li>
+                                بنسبة لا تقل عن 90%.</li>
                         </ol>
                     </div>
                 </div>
@@ -6776,7 +6760,7 @@
                             <tr>
                                 <td><strong>SUP-04</strong></td>
                                 <td>نسبة البلوكات الراكدة في الساحة > 60 يوما (Slow-moving Blocks)</td>
-                                <td><strong>&le; 3.0%</strong></td>
+                                <td><strong>make to stock and make to order</strong></td>
                                 <td>شهرياً</td>
                                 <td>مدير التخطيط والمبيعات</td>
                                 <td><span class="badge badge-proposed">[Proposed]</span></td>
@@ -6814,78 +6798,92 @@
                     </div>
                 </div>
                 <div class="doc-meta-header">
-                    <strong>Supporting Processes: Quality & Maintenance</strong>
-                    <span>Section 16 — Quality & Maintenance Standards</span>
+                    <strong>Supporting Processes: Quality Control</strong>
+                    <span>Section 16.3 — Quality Control &amp; Laboratory</span>
                 </div>
             </header>
 
-            <main class="page-content">
+            <main class="page-content support-page" id="section-16-3">
+
                 <h2 class="section-title">
-                    <span>16. العمليات المساندة: رقابة الجودة والمختبر والصيانة الوقائية (16.3 و 16.4)</span>
-                    <span style="font-size:0.72rem;font-weight:600;color:var(--text-muted);">إدارة حالات عدم
-                        المطابقة
-                        والجاهزية الفنية</span>
+                    <span>16.3 رقابة الجودة والمختبر (Quality Control &amp; Laboratory)</span>
+                    <span style="font-size:0.72rem;font-weight:600;color:var(--text-muted);">
+                        الفحص المعملي وإدارة حالات عدم المطابقة
+                    </span>
                 </h2>
 
+                <!-- Process Information -->
                 <div class="callout-box info" style="margin:0 0 0.85rem 0; padding:0.65rem 1rem;">
-                    <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; font-size:0.82rem;">
-                        <div><strong style="color:var(--primary); display:block;">المُطلق (Trigger):</strong> بوابات
-                            الفحص المرحلية وخطط الصيانة الوقائية الدورية</div>
-                        <div><strong style="color:var(--primary); display:block;">المدخلات (Inputs):</strong> عينات
-                            اختبار، قراءات حساسات، ساعات تشغيل الماكينات</div>
-                        <div><strong style="color:var(--primary); display:block;">المخرجات (Outputs):</strong>
-                            تقارير
-                            فحص الجودة، أذون إفراج، أوامر صيانة وقائية منجزة</div>
-                        <div><strong style="color:var(--primary); display:block;">المالك (Owner):</strong> مدير ضمان
-                            الجودة ومدير الصيانة العامة للمصنع</div>
+                    <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:0.75rem; font-size:0.82rem;">
+
+                        <div>
+                            <strong style="color:var(--primary); display:block;">المُطلق (Trigger):</strong>
+                            بوابات الفحص المرحلية التسع أثناء مراحل الإنتاج
+                        </div>
+
+                        <div>
+                            <strong style="color:var(--primary); display:block;">المدخلات (Inputs):</strong>
+                            عينات الفحص ونتائج الاختبارات وحدود المواصفات القياسية
+                        </div>
+
+                        <div>
+                            <strong style="color:var(--primary); display:block;">المخرجات (Outputs):</strong>
+                            تقارير الفحص وشهادات الجودة ومحاضر عدم المطابقة NCR
+                        </div>
+
+                        <div>
+                            <strong style="color:var(--primary); display:block;">المالك (Owner):</strong>
+                            مدير ضمان الجودة وفنيو المختبر
+                        </div>
+
                     </div>
                 </div>
 
+                <!-- Quality Flowchart -->
                 <div class="mermaid-card">
 
                     <div class="flowchart-caption" style="margin-top:0; margin-bottom:0.65rem;">
-                        العمليات المساندة – ضبط الجودة والـ NCR والصيانة الوقائية
-                        (Quality &amp; Reliability Flow)
+                        دورة رقابة الجودة والمختبر وإدارة حالات عدم المطابقة
+                        (Quality Control &amp; NCR Flow)
                     </div>
 
                     <div class="mermaid">
+
                         flowchart TD
 
-                        START(["بداية: بوابات الفحص المرحلية وخطط الصيانة الوقائية الدورية"])
+                        START(["بداية: الوصول إلى إحدى بوابات الفحص المرحلية"])
 
-                        A["سحب عينات الفحص المرحلية ومراقبة مؤشرات أداء الماكينات<br>الحرارة، الاهتزاز، الضغط"]
+                        A["سحب عينات الفحص من المنتج<br>وفق خطة الجودة المعتمدة"]
 
-                        B["إجراء الاختبارات المعملية ومطابقة النتائج مع حدود السيطرة الإحصائية للمواصفات"]
+                        B["إجراء الاختبارات المعملية<br>وقياس خصائص المنتج"]
 
-                        C["فحص حالة المعدات ومراجعة ساعات التشغيل وخطة الصيانة الوقائية"]
+                        C["مقارنة نتائج الاختبارات<br>بحدود المواصفات القياسية والتسامح"]
 
-                        G1{"هل العينات مطابقة للمواصفة القياسية والمعدات تعمل ضمن الحدود التشغيلية الآمنة؟"}
+                        G1{"هل نتائج الفحص مطابقة للمواصفات؟"}
 
-                        P1["إصدار شهادة الفحص المخبري واعتماد إفراج الدفعة للمرحلة التالية"]
+                        P1["إصدار شهادة الفحص المخبري<br>واعتماد إفراج الدفعة للمرحلة التالية"]
 
-                        P2["توثيق نتائج الاختبارات وربطها برقم الدفعة في سجل الجودة"]
+                        P2["تسجيل نتائج الاختبارات<br>وربطها برقم الدفعة في سجل الجودة"]
 
-                        P3["إغلاق أوامر الصيانة الوقائية المنجزة بنجاح وتحديث تاريخ الصيانة القادم"]
+                        P3["اعتماد نتيجة الفحص<br>واستكمال انتقال المنتج للمرحلة التالية"]
 
-                        P4["استمرار تشغيل خطوط الإنتاج بكفاءة واستقرار تشغيلي"]
+                        R1["فتح محضر عدم مطابقة NCR<br>خلال ساعتين كحد أقصى"]
 
-                        R1["فتح محضر عدم مطابقة NCR وتصنيف شدة العيب<br>حرج / رئيسي / ثانوي"]
+                        R2["تصنيف شدة العيب<br>حرج / رئيسي / ثانوي"]
 
-                        R2["عزل الدفعة المعيبة مادياً في منطقة الحجر<br>ووضع بطاقة صفراء / حمراء"]
+                        R3["عزل الدفعة المعيبة مادياً<br>في منطقة الحجر ووضع بطاقة تعريف"]
 
-                        R3["تحليل السبب الجذري Root Cause Analysis - 5 Whys<br>مع فريق التشغيل"]
+                        R4["تحليل السبب الجذري<br>Root Cause Analysis - 5 Whys"]
 
-                        G2{"هل سبب عدم المطابقة مرتبط بعطل أو خلل ميكانيكي بالمعدة؟"}
+                        R5["تحديد وتنفيذ الإجراء التصحيحي<br>Corrective Action"]
 
-                        R4["إصدار أمر صيانة طارئ ومعالجة العطل أو الخلل الميكانيكي"]
+                        R6["إعادة سحب العينات<br>وإجراء الاختبارات المعملية مرة أخرى"]
 
-                        R5["تنفيذ الإجراء التصحيحي المطلوب وإعادة الفحص"]
+                        G2{"هل نتيجة إعادة الفحص مطابقة للمواصفات؟"}
 
-                        G3{"هل نتيجة إعادة الفحص مطابقة للمواصفة؟"}
+                        R7["استمرار حجز الدفعة<br>وتحديث محضر NCR واتخاذ إجراء تصحيحي إضافي"]
 
-                        R6["استمرار الحجز وفتح / تحديث NCR واتخاذ إجراء تصحيحي إضافي"]
-
-                        NEXT(["نهاية: إفراج الدفعة أو إغلاق الإجراء التصحيحي والصيانة"])
+                        END(["نهاية: اعتماد الجودة وإفراج الدفعة<br>أو استمرار الحجز لحين المطابقة"])
 
                         START --> A
                         A --> B
@@ -6895,126 +6893,117 @@
                         G1 -->|نعم| P1
                         P1 --> P2
                         P2 --> P3
-                        P3 --> P4
-                        P4 --> NEXT
+                        P3 --> END
 
                         G1 -->|لا| R1
                         R1 --> R2
                         R2 --> R3
-                        R3 --> G2
-
-                        G2 -->|نعم| R4
+                        R3 --> R4
                         R4 --> R5
-                        G2 -->|لا| R5
+                        R5 --> R6
+                        R6 --> G2
 
-                        R5 --> G3
-
-                        G3 -->|نعم| P1
-                        G3 -->|لا| R6
-                        R6 --> R3
+                        G2 -->|نعم| P1
+                        G2 -->|لا| R7
+                        R7 --> R4
 
                         classDef terminal fill:#0f172a,stroke:#0f172a,stroke-width:2px,color:#ffffff,font-weight:bold
                         classDef step fill:#f8fafc,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
-                        classDef io fill:#f1f5f9,stroke:#475569,stroke-width:1.5px,color:#0f172a
                         classDef gate fill:#fffbeb,stroke:#d97706,stroke-width:2px,color:#92400e,font-weight:bold
                         classDef reject fill:#fff1f2,stroke:#e11d48,stroke-width:2px,color:#9f1239,font-weight:bold
                         classDef done fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#065f46,font-weight:bold
 
                         class START terminal
-                        class A,B,C,P1,P2,P3,P4,R5 step
-                        class G1,G2,G3 gate
-                        class R1,R2,R3,R4,R6 reject
-                        class NEXT done
+                        class A,B,C,P1,P2,P3,R5,R6 step
+                        class G1,G2 gate
+                        class R1,R2,R3,R4,R7 reject
+                        class END done
 
                     </div>
 
                     <div class="flowchart-legend">
                         المصدر: وثيقة الوضع المستهدف To-Be v0.3.
                         [PFC] = Pending Factory Confirmation (قيد تأكيد المصنع).
-                        مؤشرات SUP-06 إلى SUP-10 مقترحة [Proposed] ولا تمثل معايير تشغيلية معتمدة.
+                        مؤشرات SUP-06 وSUP-10 مقترحة [Proposed].
                     </div>
 
                 </div>
 
-                <!-- SOP Details -->
+                <!-- Quality SOP -->
                 <div class="sop-card" style="margin-bottom:0.85rem;">
+
                     <div class="sop-card-header">
+
                         <div class="sop-title">
-                            <span class="badge badge-sop">SOP-QC-01 & SOP-MT-01</span>
-                            <span>إجراءات إدارة الجودة الشاملة، معالجة الـ NCR والصيانة الوقائية للقوالب والمعدات
-                                [Proposed]</span>
+                            <span class="badge badge-sop">SOP-QC-01</span>
+                            <span>إجراءات رقابة الجودة والفحص المعملي ومعالجة عدم المطابقة [Proposed]</span>
                         </div>
+
                         <div class="sop-meta-pills">
-                            <span>المالك: مديرا الجودة والصيانة</span>
-                            <span>المشاركون: فنيو المختبر، مهندسو الصيانة الميكانيكية والكهربائية</span>
-                            <span>نقطة التسجيل: سجل الـ NCR وسجل الصيانة الوقائية المجدولة</span>
+                            <span>المالك: مدير ضمان الجودة</span>
+                            <span>المشاركون: فنيو المختبر وفريق التشغيل</span>
+                            <span>نقطة التسجيل: سجل الجودة وسجل NCR</span>
                         </div>
+
                     </div>
+
                     <div class="sop-body">
                         <ol>
-                            <li>تطبيق خطة سحب العينات الصارمة عند كافة بوابات الجودة التسع دون أي استثناء، والالتزام
-                                بحدود التسامح.</li>
-                            <li>أي انحراف عن المواصفة يستوجب فتح تقرير عدم مطابقة NCR خلال ساعتين كحد أقصى، ولا يغلق
-                                إلا
-                                باعتماد مدير الجودة.</li>
-                            <li>تنفيذ الصيانة الوقائية لجميع المعدات الرئيسية (الـ 2 كسارة، الميكسر، الـ 3 سايلوهات،
-                                الفاكيوم، المناشير، الجلي) وفق ساعات التشغيل.</li>
-                            <li>فحص سلامة واستواء قوالب الصب بعد كل 10 دورات تشغيل وتصحيح أي انحناء أو اعوجاج في
-                                الجدران
-                                والقواعد.</li>
-                            <li>الاحتفاظ بمخزون أمان لقطع الغيار الحرجة (شفرات المناشير، أحجار الجلي، عوازل
-                                الفاكيوم،
-                                خلايا الحمل) لمنع توقف الخطوط.</li>
+                            <li>
+                                تطبيق خطة سحب العينات عند كافة بوابات الجودة التسع دون أي استثناء،
+                                والالتزام بحدود التسامح والمواصفات القياسية.
+                            </li>
+
+                            <li>
+                                إجراء الاختبارات المعملية وتوثيق النتائج وربطها برقم الدفعة.
+                            </li>
+
+                            <li>
+                                أي انحراف عن المواصفة يستوجب فتح تقرير عدم مطابقة NCR خلال ساعتين
+                                كحد أقصى.
+                            </li>
+
+                            <li>
+                                عزل الدفعة غير المطابقة في منطقة الحجر، ولا يتم إغلاق NCR
+                                إلا باعتماد مدير الجودة.
+                            </li>
+
+                            <li>
+                                إعادة الفحص بعد تنفيذ الإجراء التصحيحي، وعدم الإفراج عن الدفعة
+                                إلا بعد التأكد من مطابقتها.
+                            </li>
                         </ol>
                     </div>
+
                 </div>
 
-                <!-- KPIs Table -->
+                <!-- Quality KPIs -->
                 <div class="data-table-wrapper">
+
                     <table class="data-table" style="font-size:0.8rem;">
+
                         <thead>
                             <tr>
-                                <th style="width: 10%;">كود المؤشر</th>
-                                <th style="width: 32%;">اسم المؤشر وطريقة الحساب</th>
-                                <th style="width: 16%;">المستهدف [Target]</th>
-                                <th style="width: 14%;">دورية القياس</th>
-                                <th style="width: 16%;">المسؤول</th>
-                                <th style="width: 12%;">الوسم</th>
+                                <th style="width:10%;">كود المؤشر</th>
+                                <th style="width:32%;">اسم المؤشر وطريقة القياس</th>
+                                <th style="width:16%;">المستهدف [Target]</th>
+                                <th style="width:14%;">دورية القياس</th>
+                                <th style="width:16%;">المسؤول</th>
+                                <th style="width:12%;">الوسم</th>
                             </tr>
                         </thead>
+
                         <tbody>
+
                             <tr>
                                 <td><strong>SUP-06</strong></td>
-                                <td>معدل حالات عدم المطابقة المفتوحة (Open NCR Closure Rate)</td>
+                                <td>معدل إغلاق حالات عدم المطابقة المفتوحة (Open NCR Closure Rate)</td>
                                 <td><strong>إغلاق &le; 5 أيام عمل</strong></td>
                                 <td>شهرياً</td>
                                 <td>مدير ضمان الجودة</td>
                                 <td><span class="badge badge-proposed">[Proposed]</span></td>
                             </tr>
-                            <tr>
-                                <td><strong>SUP-07</strong></td>
-                                <td>نسبة إنجاز خطة الصيانة الوقائية (PM Compliance Rate)</td>
-                                <td><strong>&ge; 95.0%</strong></td>
-                                <td>شهرياً</td>
-                                <td>مدير الصيانة العامة</td>
-                                <td><span class="badge badge-proposed">[Proposed]</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>SUP-08</strong></td>
-                                <td>معدل التوقفات غير المخططة للمعدات (Unplanned Downtime Rate)</td>
-                                <td><strong>&le; 2.5% من الوقت المتاح</strong></td>
-                                <td>شهرياً</td>
-                                <td>مدير الصيانة والإنتاج</td>
-                                <td><span class="badge badge-proposed">[Proposed]</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>SUP-09</strong></td>
-                                <td>المتوسط الزمني بين الأعطال (Mean Time Between Failures MTBF)</td>
-                                <td><strong>&ge; 180 ساعة تشغيل</strong></td>
-                                <td>ربع سنوي</td>
-                                <td>فريق الهندسة والصيانة</td>
-                                <td><span class="badge badge-proposed">[Proposed]</span></td>
-                            </tr>
+
                             <tr>
                                 <td><strong>SUP-10</strong></td>
                                 <td>نسبة الألواح المعتمدة من أول فحص دون إعادة جلي (First-Time Pass)</td>
@@ -7023,15 +7012,299 @@
                                 <td>مدير الجودة والإنتاج</td>
                                 <td><span class="badge badge-proposed">[Proposed]</span></td>
                             </tr>
+
                         </tbody>
+
                     </table>
+
                 </div>
+
             </main>
 
             <footer class="page-footer">
                 <span>وثيقة الوضع المستهدف</span>
-                <span class="status-tag">Supporting 16.3 & 16.4: QC & Maintenance</span>
-                <span>الصفحة 43 من 53</span>
+                <span class="status-tag">Supporting 16.3: Quality Control &amp; Laboratory</span>
+                <span>الصفحة 43 من 55</span>
+            </footer>
+        </section>
+
+        <!-- ================= PAGE 43B: SUPPORT PROCESS 16.4 (MAINTENANCE) ================= -->
+        <section class="a4-page" id="page-43b">
+            <header class="page-header">
+                <div class="page-header-logos">
+                    <img src="abc_logo.png" alt="ABC Counsel" class="header-logo-abc">
+                    <div style="border-right: 2px solid #cbd5e1; padding-right: 0.65rem;">
+                        <strong style="color:var(--primary); font-size:0.82rem; display:block;">Terrazzo -
+                            تيرازو</strong>
+                        <span style="font-size:0.7rem; color:var(--text-muted);">To Be Document</span>
+                    </div>
+                </div>
+                <div class="doc-meta-header">
+                    <strong>Supporting Processes: Maintenance</strong>
+                    <span>Section 16.4 — Preventive &amp; Corrective Maintenance</span>
+                </div>
+            </header>
+
+            <main class="page-content support-page" id="section-16-4">
+
+                <h2 class="section-title">
+                    <span>16.4 الصيانة الوقائية والتصحيحية (Preventive &amp; Corrective Maintenance)</span>
+                    <span style="font-size:0.72rem;font-weight:600;color:var(--text-muted);">
+                        الجاهزية الفنية واستمرارية تشغيل المعدات
+                    </span>
+                </h2>
+
+                <!-- Process Information -->
+                <div class="callout-box info" style="margin:0 0 0.85rem 0; padding:0.65rem 1rem;">
+
+                    <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:0.75rem; font-size:0.82rem;">
+
+                        <div>
+                            <strong style="color:var(--primary); display:block;">المُطلق (Trigger):</strong>
+                            ساعات تشغيل المعدات وخطط الصيانة الوقائية وبلاغات الأعطال
+                        </div>
+
+                        <div>
+                            <strong style="color:var(--primary); display:block;">المدخلات (Inputs):</strong>
+                            قراءات التشغيل وسجلات المعدات وأوامر الصيانة وقطع الغيار
+                        </div>
+
+                        <div>
+                            <strong style="color:var(--primary); display:block;">المخرجات (Outputs):</strong>
+                            أوامر صيانة منجزة وسجلات محدثة ومعدات جاهزة للتشغيل
+                        </div>
+
+                        <div>
+                            <strong style="color:var(--primary); display:block;">المالك (Owner):</strong>
+                            مدير الصيانة العامة وفريق الهندسة والصيانة
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Maintenance Flowchart -->
+                <div class="mermaid-card">
+
+                    <div class="flowchart-caption" style="margin-top:0; margin-bottom:0.65rem;">
+                        دورة الصيانة الوقائية والتصحيحية وإدارة جاهزية المعدات
+                        (Maintenance &amp; Reliability Flow)
+                    </div>
+
+                    <div class="mermaid">
+
+                        flowchart TD
+
+                        START(["بداية: متابعة ساعات تشغيل المعدات وحالة الأصول"])
+
+                        A["مراجعة سجل المعدات الرئيسية<br>وساعات التشغيل ومؤشرات الأداء"]
+
+                        B["مراجعة خطة الصيانة الوقائية<br>وتحديد مواعيد الاستحقاق"]
+
+                        G1{"هل حان موعد الصيانة الوقائية؟"}
+
+                        MON["استمرار مراقبة المعدات<br>وتحديث ساعات التشغيل"]
+
+                        P1["إصدار أمر صيانة وقائية<br>Preventive Maintenance Work Order"]
+
+                        P2["تجهيز قطع الغيار والأدوات<br>والعمالة المطلوبة"]
+
+                        P3["تنفيذ أعمال الصيانة الوقائية<br>للمعدات والقوالب"]
+
+                        P4["فحص سلامة واستواء قوالب الصب<br>بعد كل 10 دورات تشغيل"]
+
+                        P5["اختبار كفاءة المعدة<br>والتحقق من جاهزيتها التشغيلية"]
+
+                        G2{"هل المعدة اجتازت الاختبار؟"}
+
+                        P6["إغلاق أمر الصيانة الوقائية<br>وتحديث سجل الصيانة وتاريخ الاستحقاق القادم"]
+
+                        G3{"هل يوجد عطل أو خلل تشغيلي؟"}
+
+                        R1["استلام بلاغ العطل<br>وتسجيل طلب الصيانة التصحيحية"]
+
+                        R2["إصدار أمر صيانة تصحيحية طارئ<br>Corrective Maintenance Work Order"]
+
+                        R3["تشخيص العطل وتحديد السبب<br>وتجهيز قطع الغيار اللازمة"]
+
+                        R4["تنفيذ أعمال الإصلاح<br>الميكانيكية أو الكهربائية"]
+
+                        R5["اختبار المعدة بعد الإصلاح<br>والتحقق من كفاءتها التشغيلية"]
+
+                        G4{"هل عادت المعدة للعمل بكفاءة؟"}
+
+                        R6["تسجيل استمرار العطل<br>وإعادة التشخيص والإصلاح"]
+
+                        END(["نهاية: تحديث سجلات الصيانة<br>وتأكيد الجاهزية التشغيلية للمعدات"])
+
+                        START --> A
+                        A --> B
+                        B --> G1
+
+                        G1 -->|لا| MON
+                        MON --> A
+
+                        G1 -->|نعم| P1
+                        P1 --> P2
+                        P2 --> P3
+                        P3 --> P4
+                        P4 --> P5
+                        P5 --> G2
+
+                        G2 -->|نعم| P6
+                        P6 --> END
+
+                        G2 -->|لا| R1
+
+                        A --> G3
+                        G3 -->|نعم| R1
+                        G3 -->|لا| B
+
+                        R1 --> R2
+                        R2 --> R3
+                        R3 --> R4
+                        R4 --> R5
+                        R5 --> G4
+
+                        G4 -->|نعم| P6
+                        G4 -->|لا| R6
+                        R6 --> R3
+
+                        classDef terminal fill:#0f172a,stroke:#0f172a,stroke-width:2px,color:#ffffff,font-weight:bold
+                        classDef step fill:#f8fafc,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
+                        classDef gate fill:#fffbeb,stroke:#d97706,stroke-width:2px,color:#92400e,font-weight:bold
+                        classDef reject fill:#fff1f2,stroke:#e11d48,stroke-width:2px,color:#9f1239,font-weight:bold
+                        classDef done fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#065f46,font-weight:bold
+
+                        class START terminal
+                        class A,B,MON,P1,P2,P3,P4,P5,P6,R1,R2,R3,R4,R5 step
+                        class G1,G2,G3,G4 gate
+                        class R6 reject
+                        class END done
+
+                    </div>
+
+                    <div class="flowchart-legend">
+                        المصدر: وثيقة الوضع المستهدف To-Be v0.3.
+                        [PFC] = Pending Factory Confirmation (قيد تأكيد المصنع).
+                        مؤشرات SUP-07 إلى SUP-09 مقترحة [Proposed].
+                    </div>
+
+                </div>
+
+                <!-- Maintenance SOP -->
+                <div class="sop-card" style="margin-bottom:0.85rem;">
+
+                    <div class="sop-card-header">
+
+                        <div class="sop-title">
+                            <span class="badge badge-sop">SOP-MT-01</span>
+                            <span>إجراءات الصيانة الوقائية والتصحيحية للمعدات والقوالب [Proposed]</span>
+                        </div>
+
+                        <div class="sop-meta-pills">
+                            <span>المالك: مدير الصيانة العامة</span>
+                            <span>المشاركون: مهندسو وفنيو الصيانة الميكانيكية والكهربائية</span>
+                            <span>نقطة التسجيل: سجل الصيانة وأوامر العمل</span>
+                        </div>
+
+                    </div>
+
+                    <div class="sop-body">
+
+                        <ol>
+
+                            <li>
+                                تنفيذ الصيانة الوقائية لجميع المعدات الرئيسية (الـ 2 كسارة،
+                                الميكسر، الـ 3 سايلوهات، الفاكيوم، المناشير، الجلي)
+                                وفق ساعات التشغيل.
+                            </li>
+
+                            <li>
+                                مراجعة ساعات التشغيل ومواعيد الصيانة الدورية
+                                وتسجيل أوامر الصيانة الوقائية المنفذة.
+                            </li>
+
+                            <li>
+                                فحص سلامة واستواء قوالب الصب بعد كل 10 دورات تشغيل
+                                وتصحيح أي انحناء أو اعوجاج في الجدران والقواعد.
+                            </li>
+
+                            <li>
+                                التعامل مع الأعطال المفاجئة من خلال أوامر الصيانة التصحيحية،
+                                مع تشخيص السبب وتنفيذ الإصلاح واختبار المعدة.
+                            </li>
+
+                            <li>
+                                الاحتفاظ بمخزون أمان لقطع الغيار الحرجة (شفرات المناشير،
+                                أحجار الجلي، عوازل الفاكيوم، خلايا الحمل) لمنع توقف الخطوط.
+                            </li>
+
+                        </ol>
+
+                    </div>
+
+                </div>
+
+                <!-- Maintenance KPIs -->
+                <div class="data-table-wrapper">
+
+                    <table class="data-table" style="font-size:0.8rem;">
+
+                        <thead>
+
+                            <tr>
+                                <th style="width:10%;">كود المؤشر</th>
+                                <th style="width:32%;">اسم المؤشر وطريقة القياس</th>
+                                <th style="width:16%;">المستهدف [Target]</th>
+                                <th style="width:14%;">دورية القياس</th>
+                                <th style="width:16%;">المسؤول</th>
+                                <th style="width:12%;">الوسم</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td><strong>SUP-07</strong></td>
+                                <td>نسبة إنجاز خطة الصيانة الوقائية (PM Compliance Rate)</td>
+                                <td><strong>&ge; 95.0%</strong></td>
+                                <td>شهرياً</td>
+                                <td>مدير الصيانة العامة</td>
+                                <td><span class="badge badge-proposed">[Proposed]</span></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>SUP-08</strong></td>
+                                <td>معدل التوقفات غير المخططة للمعدات (Unplanned Downtime Rate)</td>
+                                <td><strong>&le; 2.5% من الوقت المتاح</strong></td>
+                                <td>شهرياً</td>
+                                <td>مدير الصيانة والإنتاج</td>
+                                <td><span class="badge badge-proposed">[Proposed]</span></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>SUP-09</strong></td>
+                                <td>المتوسط الزمني بين الأعطال (Mean Time Between Failures MTBF)</td>
+                                <td><strong>&ge; 180 ساعة تشغيل</strong></td>
+                                <td>ربع سنوي</td>
+                                <td>فريق الهندسة والصيانة</td>
+                                <td><span class="badge badge-proposed">[Proposed]</span></td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </main>
+
+            <footer class="page-footer">
+                <span>وثيقة الوضع المستهدف</span>
+                <span class="status-tag">Supporting 16.4: Preventive &amp; Corrective Maintenance</span>
+                <span>الصفحة 44 من 55</span>
             </footer>
         </section>
 
@@ -7170,9 +7443,9 @@
                             </tr>
                             <tr>
                                 <td><strong>SUP-12</strong></td>
-                                <td>الالتزام بجدول معايرة الموازين الدوري (Calibration Adherence)</td>
+                                <td>الالتزام بجدول معايرة الموازين (Calibration Adherence)</td>
                                 <td><strong>100%</strong></td>
-                                <td>شهرياً</td>
+                                <td>سنويا</td>
                                 <td>مهندس الأجهزة الدقيقة</td>
                                 <td><span class="badge badge-proposed">[Proposed]</span></td>
                             </tr>
@@ -7586,13 +7859,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td><span class="badge badge-risk">ISS-001</span></td>
-                                <td>وزن الجونيات تقديري [TBD]</td>
-                                <td>ميزان أرضي + وزن كل جونية وملصق تعريف بالصافي</td>
-                                <td>SOP-RM-01</td>
-                                <td style="text-align:center; font-weight:700; color:#059669;">دقة مخزون ≥ 98%</td>
-                            </tr>
+
                             <tr>
                                 <td><span class="badge badge-risk">ISS-002</span></td>
                                 <td>الميزان الوحيد عند الميكسر</td>
@@ -7728,7 +7995,7 @@
                                 <td>T8</td>
                                 <td>المعالجة</td>
                                 <td>فك بعد 24س ومعالجة 14-28 يوما (ص10)</td>
-                                <td>إفراج بنتيجة اختبار الضغط بعد 14 يوما كحد أدنى</td>
+                                <td>إفراج بنتيجة اختبار بعد 14 يوما كحد أدنى</td>
                                 <td>منع القطع المبكر تماما</td>
                                 <td style="text-align:center;"><span class="badge badge-proposed">[Proposed]</span>
                                 </td>
@@ -7920,7 +8187,7 @@
                             <tr>
                                 <td>المعالجة والفك</td>
                                 <td>إفراج زمني وقطع مبكر محتمل</td>
-                                <td>إفراج بنتيجة اختبار الضغط بعد 14 يوما</td>
+                                <td>إفراج بنتيجة اختبار بعد 14 يوما</td>
                                 <td style="text-align:center;"><span class="badge badge-priority-high">عالية</span>
                                 </td>
                                 <td>خطر مباشر على تكسير الألواح وتلف الشفرات</td>
@@ -8047,7 +8314,7 @@
                                 <td>المعالجة</td>
                                 <td>قطع مبكر للبلوك قبل نضجه</td>
                                 <td>تفتت الحواف وتلف شفرات المنشار</td>
-                                <td>إفراج بنتيجة اختبار الضغط المعملي حصرا</td>
+                                <td>إفراج بنتيجة اختبار المعملي حصرا</td>
                                 <td>مهندس الجودة</td>
                             </tr>
                             <tr>
@@ -8206,36 +8473,8 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td><span class="badge badge-TBD">OQ-02</span></td>
-                                <td>عدد الأدوار المعتمدة (10 في As-Is مقابل 6 مقترحة)</td>
-                                <td>مصفوفة الصلاحيات والحوكمة</td>
-                                <td>إدارة Terrazzo</td>
-                            </tr>
-                            <tr>
-                                <td><span class="badge badge-TBD">OQ-03</span></td>
-                                <td>التسلسل الإداري والتبعية للأدوار المقترحة</td>
-                                <td>الهيكل التنظيمي المعتمد</td>
-                                <td>إدارة Terrazzo</td>
-                            </tr>
-                            <tr>
-                                <td><span class="badge badge-TBD">OQ-04</span></td>
-                                <td>متوسط وزن الجونية والمعايرة الميدانية لسعة الـ 3 سايلوهات المعتمدة</td>
-                                <td>مواقع التخزين والأرصدة للـ 3 سايلوهات</td>
-                                <td>إدارة Terrazzo (قياس ميداني)</td>
-                            </tr>
-                            <tr>
-                                <td><span class="badge badge-TBD">OQ-05</span></td>
-                                <td>حدود التسامح المقبولة لكل مكون خلطة</td>
-                                <td>معايير إيقاف الدفعات آليا</td>
-                                <td>مدير الجودة</td>
-                            </tr>
-                            <tr>
-                                <td><span class="badge badge-TBD">OQ-06</span></td>
-                                <td>المهلة القصوى الفاصلة بين دفعتي صب البلوك</td>
-                                <td>خطة طوارئ تصلب الخلطة</td>
-                                <td>مدير الإنتاج والجودة</td>
-                            </tr>
+
+
                             <tr>
                                 <td><span class="badge badge-TBD">OQ-07</span></td>
                                 <td>خطة الطوارئ عند توقف الميكسر (قالب احتياطي/تخلص)</td>
@@ -8266,30 +8505,8 @@
                                 <td>مصفوفة اعتمادات الشراء PO</td>
                                 <td>الإدارة المالية</td>
                             </tr>
-                            <tr>
-                                <td><span class="badge badge-TBD">OQ-12</span></td>
-                                <td>مدة المعالجة المعتمدة حسب نوع الأسمنت والموسم</td>
-                                <td>إجراء المعالجة والساحة CU-01</td>
-                                <td>مهندس الجودة</td>
-                            </tr>
-                            <tr>
-                                <td><span class="badge badge-TBD">OQ-13</span></td>
-                                <td>معيار الإفراج بالضغط المعتمد لكل موديل (MPa)</td>
-                                <td>إجراء إفراج البلوك للتقطيع</td>
-                                <td>مهندس الجودة</td>
-                            </tr>
-                            <tr>
-                                <td><span class="badge badge-TBD">OQ-14</span></td>
-                                <td>شبكة المناخل المعتمدة لفحص الكسارات والخامات</td>
-                                <td>سجلات التدرج المنخلي</td>
-                                <td>مدير الجودة</td>
-                            </tr>
-                            <tr>
-                                <td><span class="badge badge-TBD">OQ-15</span></td>
-                                <td>تكرار سحب عينات الاستلام (شحنة أم دفعة مورد)</td>
-                                <td>إجراء الفحص الوارد RM-01</td>
-                                <td>مدير الجودة</td>
-                            </tr>
+
+
                             <tr>
                                 <td><span class="badge badge-TBD">OQ-16</span></td>
                                 <td>مستندات الاختبار والمواصفات المعيارية المعتمدة</td>
@@ -8320,18 +8537,7 @@
                                 <td>جدول مصير السجلات (القسم 17 - البند 17.2)</td>
                                 <td>إدارة Terrazzo</td>
                             </tr>
-                            <tr>
-                                <td><span class="badge badge-TBD">OQ-21</span></td>
-                                <td>العمر الافتراضي لأسلحة المناشير وأحجار الجلي</td>
-                                <td>المعدل القياسي للمتر المربع</td>
-                                <td>مدير الإنتاج والصيانة</td>
-                            </tr>
-                            <tr>
-                                <td><span class="badge badge-TBD">OQ-22</span></td>
-                                <td>عدد شفرات المنشار وسرعة النشر القياسية</td>
-                                <td>مستهدفات OEE وإنتاجية المناشير</td>
-                                <td>مدير الإنتاج</td>
-                            </tr>
+
                             <tr>
                                 <td><span class="badge badge-TBD">OQ-23</span></td>
                                 <td>نسب توزيع فواتير الكهرباء وإمكانية عدادات فرعية</td>
@@ -8350,18 +8556,7 @@
                                 <td>حوكمة مؤشرات الأداء</td>
                                 <td>مدير المصنع</td>
                             </tr>
-                            <tr>
-                                <td><span class="badge badge-TBD">OQ-26</span></td>
-                                <td>اعتماد نقطة المنتج التام وتفريع المرحلة 9أ و9ب</td>
-                                <td>تعريف المنتج التام بالمستودع</td>
-                                <td>إدارة Terrazzo</td>
-                            </tr>
-                            <tr>
-                                <td><span class="badge badge-TBD">OQ-27</span></td>
-                                <td>تعريف درجات الفرز وفئات مقاس الكسر G1–G5</td>
-                                <td>تصنيف الكسر والمنتج التام</td>
-                                <td>مدير الإنتاج والجودة</td>
-                            </tr>
+
                             <tr>
                                 <td><span class="badge badge-as-is">محسوم</span></td>
                                 <td>الاسم الرسمي للمصنع: Terrazzo / تيرازو (محسوم بقرار الإدارة)</td>
@@ -8378,39 +8573,12 @@
                     </table>
                 </div>
 
-                <!-- Signoff Card -->
-                <div class="signoff-grid" style="margin-top:0.25rem;">
-                    <div class="signoff-card" style="padding:0.75rem;">
-                        <div class="signoff-card-title">طرف العميل: مصنع Terrazzo</div>
-                        <div class="signoff-field"><span class="signoff-label">الاسم الكامل:</span>
-                            <div class="signoff-line"></div>
-                        </div>
-                        <div class="signoff-field"><span class="signoff-label">المسمى والتوقيع:</span>
-                            <div class="signoff-line"
-                                style="display:flex; align-items:flex-end; font-size:0.7rem; color:#64748b;">
-                                التاريخ:
-                                &nbsp;&nbsp;&nbsp;&nbsp; / &nbsp;&nbsp;&nbsp;&nbsp; / 2026 م</div>
-                        </div>
-                    </div>
-                    <div class="signoff-card" style="padding:0.75rem;">
-                        <div class="signoff-card-title">الاستشاري المنفذ: ABC Counsel</div>
-                        <div class="signoff-field"><span class="signoff-label">الاسم الكامل:</span>
-                            <div class="signoff-line"></div>
-                        </div>
-                        <div class="signoff-field"><span class="signoff-label">المسمى والتوقيع:</span>
-                            <div class="signoff-line"
-                                style="display:flex; align-items:flex-end; font-size:0.7rem; color:#64748b;">
-                                التاريخ:
-                                &nbsp;&nbsp;&nbsp;&nbsp; / &nbsp;&nbsp;&nbsp;&nbsp; / 2026 م</div>
-                        </div>
-                    </div>
-                </div>
             </main>
 
             <footer class="page-footer">
                 <span>وثيقة الوضع المستهدف</span>
                 <span class="status-tag">Roadmap & Open Questions</span>
-                <span>الصفحة 48 من 53</span>
+                <span>الصفحة 48 من 54</span>
             </footer>
         </section>
 
@@ -8688,8 +8856,8 @@
                                 <td><strong>6. المعالجة</strong></td>
                                 <td>CU-01 الفك والمعالجة والإفراج</td>
                                 <td>CU-02 إدارة مواقع ساحة المعالجة</td>
-                                <td>CU-03 مكعبات واختبار الضغط</td>
-                                <td>(ضمن CU-01: فشل اختبار الضغط)</td>
+                                <td>CU-03 مكعبات واختبار </td>
+                                <td>(ضمن CU-01: فشل اختبار )</td>
                             </tr>
                             <tr>
                                 <td><strong>7. التقطيع</strong></td>
@@ -8779,10 +8947,10 @@
                             </tr>
                             <tr>
                                 <td><span class="badge badge-sop">CU-03</span></td>
-                                <td>أخذ المكعبات والضغط</td>
+                                <td>أخذ المكعبات </td>
                                 <td>صب مكعبات لكل بلوك برقمه وتخزينها بنفس ظروف البلوك، واختبارها في يوم الأهلية.
                                 </td>
-                                <td>مكنة الضغط معايرة رسميا، والنتيجة تسجل على Block ID لفتح الإفراج.</td>
+                                <td>مكنة معايرة رسميا، والنتيجة تسجل على Block ID لفتح الإفراج.</td>
                             </tr>
                             <tr>
                                 <td><span class="badge badge-sop">GS-02</span></td>
@@ -9466,9 +9634,63 @@
                     </table>
                 </div>
 
+            </main>
+
+            <footer class="page-footer">
+                <span>وثيقة الوضع المستهدف</span>
+                <span class="status-tag">Dashboards & Reports</span>
+                <span>الصفحة 53 من 54</span>
+            </footer>
+        </section>
+
+        <!-- ================= PAGE 54: SIGN-OFF & CLOSING ================= -->
+        <section class="a4-page" id="page-54">
+            <header class="page-header">
+                <div class="page-header-logos">
+                    <img src="abc_logo.png" alt="ABC Counsel" class="header-logo-abc">
+                    <div style="border-right: 2px solid #cbd5e1; padding-right: 0.65rem;">
+                        <strong style="color:var(--primary); font-size:0.82rem; display:block;">Terrazzo -
+                            تيرازو</strong>
+                        <span style="font-size:0.7rem; color:var(--text-muted);">To Be Document</span>
+                    </div>
+                </div>
+                <div class="doc-meta-header">
+                    <strong>Approval &amp; Sign-Off</strong>
+                    <span>الاعتماد والتوقيعات النهائية</span>
+                </div>
+            </header>
+
+            <main class="page-content" style="justify-content: space-between;">
+                <!-- Signoff Card -->
+                <div class="signoff-grid" style="margin-top:2rem;">
+                    <div class="signoff-card" style="padding:1.25rem;">
+                        <div class="signoff-card-title">طرف العميل: مصنع Terrazzo</div>
+                        <div class="signoff-field"><span class="signoff-label">الاسم الكامل:</span>
+                            <div class="signoff-line"></div>
+                        </div>
+                        <div class="signoff-field"><span class="signoff-label">المسمى والتوقيع:</span>
+                            <div class="signoff-line"
+                                style="display:flex; align-items:flex-end; font-size:0.7rem; color:#64748b;">
+                                التاريخ:
+                                &nbsp;&nbsp;&nbsp;&nbsp; / &nbsp;&nbsp;&nbsp;&nbsp; / 2026 م</div>
+                        </div>
+                    </div>
+                    <div class="signoff-card" style="padding:1.25rem;">
+                        <div class="signoff-card-title">الاستشاري المنفذ: ABC Counsel</div>
+                        <div class="signoff-field"><span class="signoff-label">الاسم الكامل:</span>
+                            <div class="signoff-line"></div>
+                        </div>
+                        <div class="signoff-field"><span class="signoff-label">المسمى والتوقيع:</span>
+                            <div class="signoff-line"
+                                style="display:flex; align-items:flex-end; font-size:0.7rem; color:#64748b;">
+                                التاريخ:
+                                &nbsp;&nbsp;&nbsp;&nbsp; / &nbsp;&nbsp;&nbsp;&nbsp; / 2026 م</div>
+                        </div>
+                    </div>
+                </div>
                 <!-- Closing Corporate Details -->
                 <div
-                    style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem 1rem; display:flex; justify-content:space-between; align-items:center;">
+                    style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:1rem 1.25rem; display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
                     <div>
                         <strong style="color:var(--primary); font-size:0.82rem; display:block;">ABC Counsel —
                             Specialized Consulting Company</strong>
@@ -9494,8 +9716,8 @@
 
             <footer class="page-footer">
                 <span>وثيقة الوضع المستهدف</span>
-                <span class="status-tag">Dashboards & Reports</span>
-                <span>الصفحة 53 من 53 (نهاية الوثيقة)</span>
+                <span class="status-tag">Approval & Sign-Off</span>
+                <span>الصفحة 54 من 54 (نهاية الوثيقة)</span>
             </footer>
         </section>
 
@@ -9877,7 +10099,7 @@
                     }
                 }
 
-                if (curMain.children.length > 0) { appendNewPage(); continue; }
+                if (curMain.children.length > 0 && curMain.scrollHeight >= 120) { appendNewPage(); continue; }
                 else { curMain.appendChild(block); idx++; }
             }
         }
@@ -9919,6 +10141,26 @@
 
             splitMermaidCardsForPrint();
             Array.from(document.querySelectorAll('section.a4-page')).forEach(splitOverflowingPage);
+
+            // Merge any sparse/orphan-heading pages (< 80px content) into the next page
+            Array.from(document.querySelectorAll('section.a4-page')).forEach(function (page) {
+                if (page.classList.contains('cover-page')) return;
+                var main = page.querySelector('.page-content');
+                if (!main) return;
+                if (main.scrollHeight < 80) {
+                    var next = page.nextElementSibling;
+                    if (next && next.matches('section.a4-page')) {
+                        var nextMain = next.querySelector('.page-content');
+                        if (nextMain) {
+                            while (main.lastElementChild) {
+                                nextMain.insertBefore(main.lastElementChild, nextMain.firstElementChild);
+                            }
+                            page.parentNode.removeChild(page);
+                        }
+                    }
+                }
+            });
+
             updateAllFooterPageNumbers();
         }
 
@@ -9934,15 +10176,13 @@
         window.addEventListener('beforeprint', preparePrintScaling);
         window.addEventListener('afterprint', restorePrintScaling);
 
-        // Interactive Toolbar Print action
-        window.printDocument = function () {
-            preparePrintScaling();
-            requestAnimationFrame(function () {
-                setTimeout(function () {
-                    window.print();
-                }, 50);
-            });
-        };
+        // Disable interactive printing/PDF export from the web view
+        window.printDocument = function () { };
+        document.addEventListener('keydown', function (e) {
+            if ((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 'P')) {
+                e.preventDefault();
+            }
+        });
     </script>
 </body>
 
