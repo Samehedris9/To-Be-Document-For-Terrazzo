@@ -1288,27 +1288,25 @@
                 <h1>To Be Document</h1>
                 <span style="font-size:0.75rem; color:#64748b; font-weight:600;">مشروع إعادة هندسة العمليات التشغيلية —
                     مصنع Terrazzo</span>
-            </div>
-            <span class="status-pill-head">مسودة لمراجعة الإدارة</span>
-        </div>
 
-        <div class="toolbar-actions">
-            <!-- Filter Pills -->
-            <div class="filter-group">
-                <button class="filter-btn active" onclick="filterType('all', this)">الكل</button>
-                <button class="filter-btn" onclick="filterType('as-is', this)">[As-Is] وضع حالي</button>
-                <button class="filter-btn" onclick="filterType('proposed', this)">[Proposed] مقترح</button>
-                <button class="filter-btn" onclick="filterType('TBD', this)">[TBD] يحتاج تأكيد</button>
-                <button class="filter-btn" onclick="filterType('sop', this)">📋 إجراءات (SOPs)</button>
-                <button class="filter-btn" onclick="filterType('kpi', this)">📊 مؤشرات أداء (KPIs)</button>
-                <button class="filter-btn" onclick="filterType('oq', this)">❓ أسئلة مفتوحة (OQ)</button>
-            </div>
 
-            <!-- Action Buttons -->
-            <button class="btn btn-outline" onclick="scrollToTOC()">
-                📋 جدول المحتويات
-            </button>
-        </div>
+                <div class="toolbar-actions">
+                    <!-- Filter Pills -->
+                    <div class="filter-group">
+                        <button class="filter-btn active" onclick="filterType('all', this)">الكل</button>
+                        <button class="filter-btn" onclick="filterType('as-is', this)">[As-Is] وضع حالي</button>
+                        <button class="filter-btn" onclick="filterType('proposed', this)">[Proposed] مقترح</button>
+                        <button class="filter-btn" onclick="filterType('TBD', this)">[TBD] يحتاج تأكيد</button>
+                        <button class="filter-btn" onclick="filterType('sop', this)">📋 إجراءات (SOPs)</button>
+                        <button class="filter-btn" onclick="filterType('kpi', this)">📊 مؤشرات أداء (KPIs)</button>
+                        <button class="filter-btn" onclick="filterType('oq', this)">❓ أسئلة مفتوحة (OQ)</button>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <button class="btn btn-outline" onclick="scrollToTOC()">
+                        📋 جدول المحتويات
+                    </button>
+                </div>
     </header>
 
     <div class="doc-wrapper">
@@ -1790,8 +1788,9 @@
                             <tr>
                                 <td><span class="badge badge-proposed">A-01</span></td>
                                 <td>عدد وسعة سيلوهات الأسمنت</td>
-                                <td>معتمد رسمياً وجود 3 سايلوهات (صوامع) كمواقع تخزين مستقلة ومكودة للأسمنت والمواد
-                                    السائبة [As-Is محسوم]؛ والسعة تحدد بالمعايرة الميدانية.</td>
+                                <td>معتمد رسمياً وجود 3 سايلوهات (صوامع) السعة حولي 140 طن لكل سايلو كمواقع تخزين مستقلة
+                                    ومكودة للأسمنت والمواد
+                                    السائبة [As-Is محسوم].</td>
                                 <td style="text-align:center;"><span class="badge badge-proposed">[Proposed] محسوم (3
                                         سايلوهات)</span></td>
                             </tr>
@@ -3698,7 +3697,7 @@
                     <div class="sop-body">
                         <ol>
                             <li>إطلاق أمر تشغيل التكسير وتوزيع الأحمال على الـ 2 كسارة بالمصنع وفق خطة الإنتاج الأسبوعية
-                                لسد النقص في فئات الكسر (G1–G5).</li>
+                                لسد النقص في فئات الكسر (G1–G5) وضرورة تحديد Trigger لكل مرحلة تشغيلية.</li>
                             <li>تنظيف الـ 2 كسارة والسيور والمناخل تماما عند التبديل بين ألوان الرخام (أبيض، أسود، بيج)
                                 لمنع تلوث الألوان وتوقيع قائمة فحص التغيير.</li>
                             <li>صرف كسر الرخام الخام بالوزن الفعلي بمسح ملصق الدفعة وتغذية الـ 2 كسارة، مع ضبط فتحات
@@ -3760,7 +3759,7 @@
                             <tr>
                                 <td><strong>S2-05</strong></td>
                                 <td>دقة وزن وتكويد جونيات الكسر الجاهز (Bag Weight Accuracy)</td>
-                                <td><strong>&ge; 99.5%</strong></td>
+                                <td><strong>&ge; 90%</strong></td>
                                 <td>شهرياً</td>
                                 <td>أمين مخزن نصف المصنع</td>
                                 <td><span class="badge badge-proposed">[Proposed]</span></td>
@@ -4130,7 +4129,7 @@
                                 <td><strong>S3-04</strong></td>
                                 <td>نسبة الفاقد المتبقي بجدران الخلاطة (Mixer Wall Residue Loss)</td>
                                 <td><strong>&le; 0.8%</strong></td>
-                                <td>أسبوعياً</td>
+                                <td>يوميا</td>
                                 <td>مشغل الخلاطة</td>
                                 <td><span class="badge badge-proposed">[Proposed]</span></td>
                             </tr>
@@ -5659,7 +5658,7 @@
                             <tr>
                                 <td><strong>S7-01</strong></td>
                                 <td>معدل استخراج الألواح من البلوك (Slab Yield / Block)</td>
-                                <td><strong>&ge; 38 لوح (سمك 2 سم)</strong></td>
+                                <td><strong> 22–26 لوحًا </strong></td>
                                 <td>لكل بلوك</td>
                                 <td>مشرف محطة المناشير</td>
                                 <td><span class="badge badge-proposed">[Proposed]</span></td>
@@ -5667,7 +5666,7 @@
                             <tr>
                                 <td><strong>S7-02</strong></td>
                                 <td>نسبة كسر وهالك الألواح أثناء النشر (Slabbing Scrap Rate)</td>
-                                <td><strong>&le; 3.5%</strong></td>
+                                <td><strong>&le; 5%</strong></td>
                                 <td>أسبوعياً</td>
                                 <td>مشرف المناشير والجودة</td>
                                 <td><span class="badge badge-proposed">[Proposed]</span></td>
@@ -6509,14 +6508,22 @@
                             </tr>
                             <tr>
                                 <td><strong>S9-03</strong></td>
-                                <td>سلامة وجودة التغليف ومنع تلف النقل (Packaging Integrity)</td>
+                                <td>سلامة وجودة التغليف (Packaging Integrity)</td>
                                 <td><strong>&ge; 99.8%</strong></td>
                                 <td>شهرياً</td>
-                                <td>مسؤول التغليف والشحن</td>
+                                <td>مسؤول التغليف </td>
                                 <td><span class="badge badge-proposed">[Proposed]</span></td>
                             </tr>
                             <tr>
                                 <td><strong>S9-04</strong></td>
+                                <td>حمايتة من تلف النقل (Transportation Protect)</td>
+                                <td><strong>&ge; 99.8%</strong></td>
+                                <td>شهرياً</td>
+                                <td>مسؤول الشحن</td>
+                                <td><span class="badge badge-proposed">[Proposed]</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>S9-05</strong></td>
                                 <td>الالتزام بمواعيد تسليم المشروعات (On-Time Delivery OTD)</td>
                                 <td><strong>&ge; 98.0%</strong></td>
                                 <td>شهرياً</td>
@@ -6524,7 +6531,7 @@
                                 <td><span class="badge badge-proposed">[Proposed]</span></td>
                             </tr>
                             <tr>
-                                <td><strong>S9-05</strong></td>
+                                <td><strong>S9-06</strong></td>
                                 <td>دقة جرد مستودع المنتج التام FG (Finished Goods Accuracy)</td>
                                 <td><strong>&ge; 99.8%</strong></td>
                                 <td>شهرياً</td>
@@ -6742,7 +6749,7 @@
                                 <td>دقة التنبؤ بالاحتياجات من الخامات (MRP Forecasting Accuracy)</td>
                                 <td><strong>&ge; 96.0%</strong></td>
                                 <td>شهرياً</td>
-                                <td>إدارة التخطيط والمشتريات</td>
+                                <td>إدارة التخطيط </td>
                                 <td><span class="badge badge-proposed">[Proposed]</span></td>
                             </tr>
                             <tr>
