@@ -1809,9 +1809,8 @@
                             <tr>
                                 <td><span class="badge badge-proposed">A-03</span></td>
                                 <td>مدة المعالجة (من 14 الي28 يوما)</td>
-                                <td>حد أدنى 14 يوما الي 28 يوما كزمن انتظار بالمسار، والإفراج للتقطيع بنتيجة
-                                    مقبولة وليس
-                                    بالزمن فقط (حد أقصى 28 يوما).</td>
+                                <td>حد أدنى 14 يوما الي 28 يوما كزمن انتظار بالمسار، والإفراج للتقطيع بنتيجة مقبولة
+                                    بالزمن فقط واختبار نظري</td>
                                 <td style="text-align:center;"><span class="badge badge-proposed">[Proposed]
                                         محسوم</span>
                                 </td>
@@ -1843,7 +1842,9 @@
                                 <td><span class="badge badge-proposed">A-07</span></td>
                                 <td>فئات المقاس الحجمي للكسر</td>
                                 <td>خمس فئات ثابتة G1–G5 بأكواد أصناف مستقلة، ونطاقات (5 فئات حجمية: 10:20 و 4:10 و 1:4
-                                    و 0.4:1 و أقل من 0.4) مم يعامل كخليط من G1 : G5 داخل وصفة الخلطة. يجب تحديد مقاس الخامة الداخلة للكسارة [TBC]، مع تأكيد النطاق الفعلي بين 5–20 سم أو 10–20 سم من المصنع. ويظل تصنيف الناتج النهائي إلى G1–G5 مستقلًا عن مقاس التغذية.
+                                    و 0.4:1 و أقل من 0.4) مم يعامل كخليط من G1 : G5 داخل وصفة الخلطة. يجب تحديد مقاس
+                                    الخامة الداخلة للكسارة [TBC]، مع تأكيد النطاق الفعلي بين 5–20 سم أو 10–20 سم من
+                                    المصنع. ويظل تصنيف الناتج النهائي إلى G1–G5 مستقلًا عن مقاس التغذية.
                                 </td>
                                 <td style="text-align:center;"><span class="badge badge-proposed">[Proposed]
                                         محسوم</span> </td>
@@ -1915,7 +1916,7 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>مشرف فترة تشغيل (Shift Supervisor)</strong></td>
+                                <td><strong>مدير الإنتاج (Production Manager)</strong></td>
                                 <td>تشغيل أوامر فترة التشغيل وتسجيل المخرجات والتوقفات والهدر لحظيا عند الماكينات.</td>
                                 <td>[TBD] مدير المصنع</td>
                             </tr>
@@ -1925,13 +1926,12 @@
                                 <td>[TBD] إدارة المخازن</td>
                             </tr>
                             <tr>
-                                <td><strong>مخطط صيانة (Maintenance Planner)</strong></td>
+                                <td><strong>مدير سلاسسل الإمداد (SCM)</strong></td>
                                 <td>جدول الصيانة الوقائية وإصدار أوامر العمل ومتابعة عمر المستلزمات والقطع.</td>
                                 <td>[TBD] مدير المصنع</td>
                             </tr>
                             <tr>
-                                <td><strong>مشغل محطة معالجة المياه (Water Treatment Plant Operator – WTP
-                                        Operator)</strong></td>
+                                <td><strong>مدير الصيانة(Maintenance Manager)</strong></td>
                                 <td>تشغيل دورة المعالجة وتسجيل جرعات الكيماويات وكميات المياه المسترجعة والطين.</td>
                                 <td>[TBD] مدير المصنع</td>
                             </tr>
@@ -1953,19 +1953,33 @@
                 </div>
 
                 <h3 class="subsection-title">4.2 مصفوفة الصلاحيات والحوكمة التشغيلية (RACI Matrix)</h3>
+                <style>
+                    #raci-matrix-table {
+                        table-layout: fixed;
+                        width: 100%;
+                    }
+
+                    #raci-matrix-table th,
+                    #raci-matrix-table td {
+                        padding: 0.45rem 0.25rem;
+                        font-size: 0.66rem;
+                        word-wrap: break-word;
+                    }
+                </style>
                 <div class="data-table-wrapper" style="margin-bottom:0.45rem;">
-                    <table class="data-table" style="font-size:0.71rem;">
+                    <table id="raci-matrix-table" class="data-table" style="font-size:0.66rem;">
                         <thead>
                             <tr>
-                                <th style="width: 25%;">المعاملة التشغيلية</th>
+                                <th style="width: 22%;">المعاملة التشغيلية</th>
                                 <th style="width: 8%; text-align:center;">المخطط</th>
                                 <th style="width: 9%; text-align:center;">المشتريات</th>
                                 <th style="width: 8%; text-align:center;">المخزن</th>
                                 <th style="width: 8%; text-align:center;">الجودة</th>
-                                <th style="width: 9%; text-align:center;">الإنتاج</th>
+                                <th style="width: 8%; text-align:center;">الإنتاج</th>
                                 <th style="width: 11%; text-align:center;">مدير المصنع</th>
                                 <th style="width: 8%; text-align:center;">SCM</th>
-                                <th style="width: 8%; text-align:center;">المالية</th>
+                                <th style="width: 9%; text-align:center;">المالية</th>
+                                <th style="width: 9%; text-align:center;">الصيانة</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1979,6 +1993,7 @@
                                 <td style="text-align:center; font-weight:700; color:#059669;">A</td>
                                 <td style="text-align:center;">C</td>
                                 <td style="text-align:center;">I</td>
+                                <td style="text-align:center;">—</td>
                             </tr>
                             <tr>
                                 <td>طلب شراء خامات PR</td>
@@ -1988,7 +2003,8 @@
                                 <td style="text-align:center;">—</td>
                                 <td style="text-align:center;">C</td>
                                 <td style="text-align:center; font-weight:700; color:#059669;">A</td>
-                                <td style="text-align:center;">I</td>
+                                <td style="text-align:center; font-weight:700; color:#059669;">A</td>
+                                <td style="text-align:center;">—</td>
                                 <td style="text-align:center;">—</td>
                             </tr>
                             <tr>
@@ -2001,6 +2017,7 @@
                                 <td style="text-align:center; font-weight:700; color:#059669;">A*</td>
                                 <td style="text-align:center; font-weight:700; color:#059669;">A*</td>
                                 <td style="text-align:center; font-weight:700; color:#059669;">A*</td>
+                                <td style="text-align:center;">—</td>
                             </tr>
                             <tr>
                                 <td>إذن استلام مخزني GRN</td>
@@ -2012,6 +2029,7 @@
                                 <td style="text-align:center;">—</td>
                                 <td style="text-align:center;">I</td>
                                 <td style="text-align:center;">I</td>
+                                <td style="text-align:center;">—</td>
                             </tr>
                             <tr>
                                 <td>فحص وقبول / رفض وارد</td>
@@ -2021,6 +2039,7 @@
                                 <td style="text-align:center; font-weight:700; color:#0284c7;">R/A</td>
                                 <td style="text-align:center;">I</td>
                                 <td style="text-align:center;">—</td>
+                                <td style="text-align:center;">I</td>
                                 <td style="text-align:center;">—</td>
                                 <td style="text-align:center;">—</td>
                             </tr>
@@ -2034,6 +2053,7 @@
                                 <td style="text-align:center; font-weight:700; color:#059669;">A</td>
                                 <td style="text-align:center;">—</td>
                                 <td style="text-align:center;">—</td>
+                                <td style="text-align:center;">—</td>
                             </tr>
                             <tr>
                                 <td>صرف خامات لأمر الإنتاج</td>
@@ -2045,6 +2065,7 @@
                                 <td style="text-align:center;">—</td>
                                 <td style="text-align:center;">—</td>
                                 <td style="text-align:center;">I</td>
+                                <td style="text-align:center;">—</td>
                             </tr>
                             <tr>
                                 <td>تسجيل مخرج المرحلة والتوقف</td>
@@ -2056,6 +2077,7 @@
                                 <td style="text-align:center; font-weight:700; color:#059669;">A</td>
                                 <td style="text-align:center;">—</td>
                                 <td style="text-align:center;">I</td>
+                                <td style="text-align:center;">—</td>
                             </tr>
                             <tr>
                                 <td>إفراج بلوك للتقطيع</td>
@@ -2067,17 +2089,19 @@
                                 <td style="text-align:center;">I</td>
                                 <td style="text-align:center;">—</td>
                                 <td style="text-align:center;">—</td>
+                                <td style="text-align:center;">—</td>
                             </tr>
                             <tr>
                                 <td>إصدار أمر صيانة وتكاليفه</td>
-                                <td style="text-align:center;">C</td>
+                                <td style="text-align:center; font-weight:700; color:#0284c7;">R</td>
                                 <td style="text-align:center;">—</td>
                                 <td style="text-align:center;">I</td>
                                 <td style="text-align:center;">—</td>
                                 <td style="text-align:center;">C</td>
                                 <td style="text-align:center; font-weight:700; color:#059669;">A</td>
                                 <td style="text-align:center;">—</td>
-                                <td style="text-align:center;">I</td>
+                                <td style="text-align:center; font-weight:700; color:#0284c7;">R</td>
+                                <td style="text-align:center; font-weight:700; color:#059669;">A</td>
                             </tr>
                             <tr>
                                 <td>تسوية فروق الجرد</td>
@@ -2089,6 +2113,7 @@
                                 <td style="text-align:center;">C</td>
                                 <td style="text-align:center; font-weight:700; color:#059669;">A</td>
                                 <td style="text-align:center; font-weight:700; color:#059669;">A</td>
+                                <td style="text-align:center;">—</td>
                             </tr>
                             <tr>
                                 <td>إغلاق أمر إنتاج وتكلفته</td>
@@ -2100,6 +2125,7 @@
                                 <td style="text-align:center;">C</td>
                                 <td style="text-align:center;">I</td>
                                 <td style="text-align:center; font-weight:700; color:#0284c7;">R/A</td>
+                                <td style="text-align:center;">—</td>
                             </tr>
                         </tbody>
                     </table>
@@ -2317,26 +2343,48 @@
                     <div class="mermaid">
                         flowchart TD
                         A["وصول شاحنة المورد إلى بوابة المصنع"] --> B{"هل يوجد أمر شراء PO مفتوح ومعتمد؟"}
-                        B -- "لا" --> R1["رفض الدخول وإبلاغ المشتريات"]
-                        B -- "نعم" --> C["سحب عينة للفحص المخبري (التدرج المنخلي / الرطوبة / المواصفة)"]
-                        C --> D["وزن الشاحنة محملة على البسكول + إصدار تذكرة وزن 1"]
+
+                        B -- "لا" --> R1{"هل يوجد احتياج ضروري وعاجل للخامة؟"}
+                        R1 -- "نعم" --> R2["إبلاغ المشتريات لإصدار أمر شراء PO"]
+                        R2 --> B
+                        R1 -- "لا" --> R3["تعليق دخول الشاحنة وإبلاغ المشتريات"]
+
+                        B -- "نعم" --> C["وزن الشاحنة محملة على البسكول + إصدار تذكرة وزن 1"]
+                        C --> D["سحب عينة للفحص المخبري (التدرج المنخلي / الرطوبة / المواصفة)"]
                         D --> E{"هل نتيجة الفحص مطابقة للمواصفة؟"}
-                        E -- "لا" --> R2["عزل الشحنة / فتح NCR وإبلاغ المشتريات"]
+
                         E -- "نعم" --> F["تفريغ الخامة في السايلو المعتمد (1-3) أو المستودع"]
+
+                        E -- "لا" --> H{"هل يوجد احتياج ضروري للخامة؟"}
+                        H -- "لا" --> R4["عزل الشحنة بالكامل / فتح NCR وإبلاغ المشتريات"]
+                        H -- "نعم" --> I["إبلاغ المشتريات وتقييم إمكانية الاستفادة من الجزء المطابق"]
+
+                        I --> J{"هل يمكن فصل الجزء المطابق عن الجزء غير المطابق؟"}
+
+                        J -- "نعم" --> K["اعتماد قبول الجزء المطابق بعد موافقة المشتريات"]
+                        K --> L["تفريغ واستخدام الجزء الصالح وعزل الجزء غير المطابق"]
+                        L --> M["فتح NCR وتوثيق الكميات المقبولة والمرفوضة"]
+
+                        J -- "لا" --> R5["عزل الشحنة بالكامل لحين قرار المشتريات"]
+
                         F --> G["إعادة وزن الشاحنة فارغة + حساب الصافي + إصدار GRN برقم Lot ID"]
+                        M --> G
 
                         classDef gate fill:#fffbeb,stroke:#d97706,stroke-width:2px,color:#92400e,font-weight:bold;
                         classDef reject fill:#fff1f2,stroke:#e11d48,stroke-width:2px,color:#9f1239,font-weight:bold;
                         classDef done fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#065f46,font-weight:bold;
                         classDef step fill:#f8fafc,stroke:#0284c7,stroke-width:1.5px,color:#0f172a;
 
-                        class A,C,D,F step;
-                        class B,E gate;
-                        class R1,R2 reject;
+                        class A,C,D,F,I,L,M step;
+                        class B,E,R1,H,J gate;
+                        class R3,R4,R5 reject;
+                        class R2,K step;
                         class G done;
                     </div>
+
                     <div class="flowchart-legend">[PFC] = Pending Factory Confirmation = [TBD] (قيد تأكيد المصنع)</div>
-                </div>
+
+                    <div class="flowchart-legend">[PFC] = Pending Factory Confirmation = [TBD] (قيد تأكيد المصنع)</div>
             </main>
 
             <footer class="page-footer">
@@ -2721,7 +2769,7 @@
                         D --> E["بدء برنامج المعالجة الرطبة"]
                         E --> G["اكتمال الحد الأدنى للمعالجة (14 يوماً [PFC])"]
                         G --> H["اختبارات الجودة )"]
-                        H --> G1{"هل يحقق البلوك معايير الجودة؟ (≥ 35 MPa [PFC])"}
+                        H --> G1{"هل يحقق البلوك معايير الجودة؟ Visual Inspection"}
 
                         G1 -- "نعم" --> I["اعتماد مهندس الجودة"]
                         I --> J["إصدار ترخيص إفراج النشر Slab Release Note"]
@@ -2892,7 +2940,7 @@
                         E --> F["تلميع متدرج"]
                         F --> G["تلميع نهائي"]
                         G --> H["فحص السطح: اللمعان GU عند 5 نقاط والمسام والعدوش"]
-                        H --> G2{"هل يحقق اللوح معيار الجودة؟ (≥ 85 GU [PFC])"}
+                        H --> G2{"هل يحقق اللوح معيار الجودة؟ (50% : 60% GU [PFC])"}
 
                         G2 -- "نعم" --> I["اعتماد اللوح: ختم الجودة وتصنيفه درجة أولى (Grade A)"]
                         I --> J[/"تسجيل نتيجة الجودة وقراءة اللمعان على بطاقة اللوح"/]
@@ -3451,7 +3499,10 @@
                         <div><strong style="color:var(--primary); display:block;">المدخلات (Inputs):</strong> كسر رخام
                             خام غير مصنف + كسر معاد تدويره يغذي الـ 2 كسارة بالمصنع</div>
                         <div><strong style="color:var(--primary); display:block;">المخرجات (Outputs):</strong> كسر مصنف
-                            (G1-G5) عبر الـ 2 كسارة وشبكات المناخل بجونيات مكودة وموزونة. تسجيل رقم أمر التكسير المتسلسل، ورقم دفعة الخام الداخلة، والوزن الناتج لكل فئة G1–G5، والكمية المفقودة، مع تحديد وجهة الناتج (مخزن الخامات أو مخزن المواد نصف المصنعة WIP)، وتسجيل حركة النقل على أمر التكسير.</div>
+                            (G1-G5) عبر الـ 2 كسارة وشبكات المناخل بجونيات مكودة وموزونة. تسجيل رقم أمر التكسير
+                            المتسلسل، ورقم دفعة الخام الداخلة، والوزن الناتج لكل فئة G1–G5، والكمية المفقودة، مع تحديد
+                            وجهة الناتج (مخزن الخامات أو مخزن المواد نصف المصنعة WIP)، وتسجيل حركة النقل على أمر
+                            التكسير.</div>
                         <div><strong style="color:var(--primary); display:block;">المالك (Owner):</strong> مشرف فترة
                             تشغيل الـ 2 كسارة</div>
                     </div>
@@ -3729,7 +3780,9 @@
                                 من الكسارتين ضمن الحدود المسموحة.</li>
                             <li>تعبئة كل فئة ناتجة في جونية مستقلة وتثبيت ملصق تفصيلي (الفئة الحجمية، اللون، الوزن
                                 الصافي، تاريخ التشغيل، كود الكسارة).</li>
-                            <li>تسجيل رقم أمر التكسير المتسلسل، وربط كل دفعة ناتجة برقم دفعة الخام الداخلة، وتسجيل الوزن الفعلي لكل فئة G1–G5 والكمية المفقودة، وتحديد وجهة الناتج الفعلية (مخزن الخامات أو مخزن المواد نصف المصنعة WIP)، مع تسجيل حركة النقل وربطها بأمر التكسير.</li>
+                            <li>تسجيل رقم أمر التكسير المتسلسل، وربط كل دفعة ناتجة برقم دفعة الخام الداخلة، وتسجيل الوزن
+                                الفعلي لكل فئة G1–G5 والكمية المفقودة، وتحديد وجهة الناتج الفعلية (مخزن الخامات أو مخزن
+                                المواد نصف المصنعة WIP)، مع تسجيل حركة النقل وربطها بأمر التكسير.</li>
                         </ol>
                     </div>
                 </div>
@@ -4117,7 +4170,10 @@
                     </div>
                 </div>
 
-                <p style="font-size:0.78rem; margin:0 0 0.75rem 0; color:var(--text-main);">تستخدم عينات Mini Block المعملية كمرجع لتقييم تجانس الخلطة ومراجعة المظهر والاتساق. وتتم مقارنة النتائج العملية مع البلوك الكبير بعد التقطيع، وقدرت نسبة التطابق العملي بينهما بنحو 95% وفق الملاحظات التشغيلية للمصنع. وتظل هذه النسبة قيمة استرشادية وليست مؤشر أداء رسميًا إلا بعد اعتمادها من إدارة الجودة.</p>
+                <p style="font-size:0.78rem; margin:0 0 0.75rem 0; color:var(--text-main);">تستخدم عينات Mini Block
+                    المعملية كمرجع لتقييم تجانس الخلطة ومراجعة المظهر والاتساق. وتتم مقارنة النتائج العملية مع البلوك
+                    الكبير بعد التقطيع، وقدرت نسبة التطابق العملي بينهما بنحو 95% وفق الملاحظات التشغيلية للمصنع. وتظل
+                    هذه النسبة قيمة استرشادية وليست مؤشر أداء رسميًا إلا بعد اعتمادها من إدارة الجودة.</p>
 
                 <!-- KPIs Table -->
                 <div class="data-table-wrapper">
@@ -4535,7 +4591,7 @@
                             <tr>
                                 <td><strong>S4-03</strong></td>
                                 <td>نسبة البلوكات الخالية من الفواصل الباردة (Cold-Joint Free Rate)</td>
-                                <td><strong>100%</strong></td>
+                                <td><strong>95%</strong></td>
                                 <td>أسبوعياً</td>
                                 <td>مدير الجودة والإنتاج</td>
                                 <td><span class="badge badge-proposed">[Proposed]</span></td>
@@ -4915,16 +4971,9 @@
                                 <td>مشغل محطة الفاكيوم</td>
                                 <td><span class="badge badge-proposed">[Proposed]</span></td>
                             </tr>
+
                             <tr>
                                 <td><strong>S5-02</strong></td>
-                                <td>كثافة البلوك المكبوس المحققة (Block Density g/cm&sup3;)</td>
-                                <td><strong>&ge; 2.45 جم/سم&sup3;</strong></td>
-                                <td>عينة أسبوعية</td>
-                                <td>فني مختبر الجودة</td>
-                                <td><span class="badge badge-proposed">[Proposed]</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>S5-03</strong></td>
                                 <td>زمن دورة الفاكيوم والكبس الإجمالية (Cycle Time)</td>
                                 <td><strong>&le; 12 دقيقة</strong></td>
                                 <td>لكل بلوك</td>
@@ -4932,7 +4981,7 @@
                                 <td><span class="badge badge-proposed">[Proposed]</span></td>
                             </tr>
                             <tr>
-                                <td><strong>S5-04</strong></td>
+                                <td><strong>S5-03</strong></td>
                                 <td>جاهزية وموثوقية مضخات وعوازل الفاكيوم (Vacuum Uptime)</td>
                                 <td><strong>&ge; 98.5%</strong></td>
                                 <td>شهرياً</td>
@@ -4940,7 +4989,7 @@
                                 <td><span class="badge badge-proposed">[Proposed]</span></td>
                             </tr>
                             <tr>
-                                <td><strong>S5-05</strong></td>
+                                <td><strong>S5-04</strong></td>
                                 <td>نسبة البلوكات المعادة أو المتوقفة في الفاكيوم (Vacuum Abort Rate)</td>
                                 <td><strong>&le; 0.5%</strong></td>
                                 <td>شهرياً</td>
@@ -5003,7 +5052,7 @@
 
                         <div>
                             <strong style="color:var(--primary); display:block;">المخرجات (Outputs):</strong>
-                            بلوك تيرازو ناضج بقوة تحمل &ge; 35 MPa جاهز للنشر
+                            بلوك تيرازو ناضج وفحص بصري له فقط Visual Inspection
                         </div>
 
                         <div>
@@ -5100,7 +5149,7 @@
                     <div class="mermaid">flowchart TD
                         P2_G["اكتمال الحد الأدنى للمعالجة 14 يوما PFC"]
                         P2_H["اختبارات الجود مكعبات "]
-                        P2_G2{"هل يحقق البلوك معايير الجودة؟ 35 MPa PFC"}
+                        P2_G2{"هل يحقق البلوك معايير الجودة عن طريق Visual Inspection"}
 
                         P2_R2["تمديد المعالجة الرطبة 7 أيام إضافية"]
                         P2_G3{"هل بلغت المعالجة الحد الأقصى 28 يوما PFC؟"}
@@ -5301,8 +5350,8 @@
                             </tr>
                             <tr>
                                 <td><strong>S6-02</strong></td>
-                                <td>مقاومة المحققة عند الإفراج (Compressive Strength MPa)</td>
-                                <td><strong>&ge; 35 ميجاباسكال</strong></td>
+                                <td>مقاومة المحققة عند الإفراج </td>
+                                <td><strong>فحص بصري</strong></td>
                                 <td>لكل بلوك</td>
                                 <td>فني مختبر الجودة</td>
                                 <td><span class="badge badge-proposed">[Proposed]</span></td>
@@ -5777,7 +5826,7 @@
 
                         <div>
                             <strong style="color:var(--primary); display:block;">المخرجات (Outputs):</strong>
-                            لوح تيرازو مصقول عالي اللمعان (GU &ge; 85) ومغلق المسام
+                            لوح تيرازو مصقول عالي اللمعان (GU 50:60%) ومغلق المسام
                         </div>
 
                         <div>
@@ -7716,14 +7765,19 @@
                                 <td>10</td>
                                 <td>Sieve Analysis Marble</td>
                                 <td>محفوظ</td>
-                                <td>المعلومة G1 : G5 شبكة المناخل — مع إضافة حقول تتبع العينات: Sample ID، Raw Material Lot ID، الكمية المسحوبة من الخامة، الكمية المستخدمة في الاختبار، الكمية المتبقية والمحفوظة، الكمية المرتجعة أو المتلفة، الرصيد المتبقي من العينات</td>
+                                <td>المعلومة G1 : G5 شبكة المناخل — مع إضافة حقول تتبع العينات: Sample ID، Raw Material
+                                    Lot ID، الكمية المسحوبة من الخامة، الكمية المستخدمة في الاختبار، الكمية المتبقية
+                                    والمحفوظة، الكمية المرتجعة أو المتلفة، الرصيد المتبقي من العينات</td>
                                 <td style="text-align:center;"><span class="badge badge-as-is">[As-Is]</span></td>
                             </tr>
                             <tr>
                                 <td>11</td>
                                 <td>Sieve Analysis Raw Materials</td>
                                 <td>محفوظ</td>
-                                <td>بنفس الحقول مع مراجعة تكرار التسمية مع سجل 10 — مع إضافة حقول تتبع العينات: Sample ID، Raw Material Lot ID، الكمية المسحوبة من الخامة، الكمية المستخدمة في الاختبار، الكمية المتبقية والمحفوظة، الكمية المرتجعة أو المتلفة، الرصيد المتبقي من العينات</td>
+                                <td>بنفس الحقول مع مراجعة تكرار التسمية مع سجل 10 — مع إضافة حقول تتبع العينات: Sample
+                                    ID، Raw Material Lot ID، الكمية المسحوبة من الخامة، الكمية المستخدمة في الاختبار،
+                                    الكمية المتبقية والمحفوظة، الكمية المرتجعة أو المتلفة، الرصيد المتبقي من العينات
+                                </td>
                                 <td style="text-align:center;"><span class="badge badge-TBD">[TBD]</span></td>
                             </tr>
                             <tr>
@@ -7996,8 +8050,8 @@
                             <tr>
                                 <td>T5</td>
                                 <td>الخلط</td>
-                                <td>الوزن الآلي للميكسر 5 طن (ص9) بلا تسامح</td>
-                                <td>تحديد حدود تسامح والدفعة خارجها توقف فورا</td>
+                                <td>الوزن الآلي للميكسر 5 طن (ص9) بلا سماحية</td>
+                                <td>تحديد حدود سماحية والدفعة خارجها توقف فورا</td>
                                 <td>دقة الخلطة ومنع الهدر</td>
                                 <td style="text-align:center;"><span class="badge badge-TBD">[As-Is] [TBD]</span>
                                 </td>
@@ -8343,7 +8397,7 @@
                                 <td>المعالجة</td>
                                 <td>قطع مبكر للبلوك قبل نضجه</td>
                                 <td>تفتت الحواف وتلف شفرات المنشار</td>
-                                <td>إفراج بنتيجة اختبار المعملي حصرا</td>
+                                <td>إفراج بنتيجة فحص بصري</td>
                                 <td>مهندس الجودة</td>
                             </tr>
                             <tr>
